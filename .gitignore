@@ -1,0 +1,25 @@
+# secrets and local certificates
+.env
+certs/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# local runtime data
+data/app.db*
+data/snapshots/
+data/proof/
+output_install.log
+
+# generated run output (eval and scenario summaries are kept)
+output/*.db
+output/*_mock/
+output/evidence_*.zip
+output/labels/
+output/*.log
+
+# machine-specific
+.claude/

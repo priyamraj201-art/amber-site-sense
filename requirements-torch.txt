@@ -1,0 +1,4 @@
+# Optional: YOLO-World detector + easyocr fallback. Needs PyTorch to load.
+# (On the dev laptop, Windows Application Control blocked torch_python.dll, so these paths were not used there.)
+ultralytics>=8.3
+easyocr>=1.7
