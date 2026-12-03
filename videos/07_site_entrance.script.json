@@ -1,0 +1,7 @@
+{
+  "_note": "Hard-coded demo script (see app/vision/scripted.py). Plain stream: no events yet. Add vehicle/track events here to script it.",
+  "video": "videos/07_site_entrance.mp4",
+  "camera": "CAM-ENTRANCE",
+  "reset": {},
+  "events": []
+}
