@@ -1,0 +1,113 @@
+# "Find it" map of the sample site (Harbor Point Medical Office, synthetic).
+# Each drawn level shares one SVG view box. Shapes are only for drawing; `places` give the x/y of every camera,
+# shelf, room, gate and hoist landing (plus walking waypoints); `graph` joins places for routing
+# (gate -> laydown -> hoist -> floor -> aisle -> shelf). Hoist edges join levels.
+# Levels 1 and 4 are not drawn yet: items going there show their destination in words only.
+view: [0, 0, 1000, 620]
+
+levels:
+  - level: 0
+    name: "Gates and laydown"
+    shapes:
+      - {kind: boundary, rect: [40, 40, 920, 540]}
+      - {kind: road, points: [[200, 40], [200, 580]]}
+      - {kind: road, points: [[200, 310], [380, 310]]}
+      - {kind: building, rect: [380, 140, 440, 340], label: "Building (ground floor)"}
+      - {kind: area, rect: [70, 220, 110, 180], label: "Laydown"}
+      - {kind: area, rect: [230, 220, 120, 70], label: "Receiving"}
+      - {kind: crane, circle: [880, 510, 34], label: "Crane pad"}
+      - {kind: hoist, rect: [380, 285, 40, 50], label: "Hoist"}
+  - level: 2
+    name: "Level 2"
+    shapes:
+      - {kind: wall, rect: [60, 60, 880, 500]}
+      - {kind: hoist, rect: [60, 280, 70, 60], label: "Hoist"}
+      - {kind: corridor, rect: [130, 285, 390, 50], label: "Corridor"}
+      - {kind: room, rect: [520, 80, 400, 460], label: "Level 2 store"}
+      - {kind: shelf, rect: [600, 120, 280, 56], label: "B1"}
+      - {kind: shelf, rect: [600, 252, 280, 56], label: "B2"}
+      - {kind: shelf, rect: [600, 384, 280, 56], label: "B3"}
+      - {kind: door, points: [[520, 290], [520, 330]]}
+  - level: 3
+    name: "Level 3"
+    shapes:
+      - {kind: wall, rect: [60, 60, 880, 500]}
+      - {kind: hoist, rect: [60, 280, 70, 60], label: "Hoist"}
+      - {kind: corridor, rect: [130, 285, 390, 50], label: "Corridor"}
+      - {kind: room, rect: [520, 80, 400, 250], label: "Level 3 store"}
+      - {kind: shelf, rect: [600, 115, 280, 56], label: "A1"}
+      - {kind: shelf, rect: [600, 230, 280, 56], label: "A2"}
+      - {kind: room, rect: [520, 360, 400, 180], label: "Plant room"}
+      - {kind: door, points: [[520, 290], [520, 325]]}
+      - {kind: door, points: [[520, 430], [520, 470]]}
+
+places:
+  # gates and yard (level 0)
+  GATE-1:      {level: 0, x: 200, y: 52,  kind: gate}
+  GATE-2:      {level: 0, x: 200, y: 568, kind: gate}
+  YARD:        {level: 0, x: 200, y: 310, kind: waypoint, label: "the yard road"}
+  LAYDOWN:     {level: 0, x: 125, y: 310, kind: area, label: "the laydown area"}
+  RECEIVING:   {level: 0, x: 290, y: 255, kind: area, label: "receiving"}
+  HOIST-L0:    {level: 0, x: 400, y: 310, kind: hoist, label: "the hoist (ground)"}
+  CRANE:       {level: 0, x: 880, y: 510, kind: area, label: "the crane pad"}
+  # level 2
+  HOIST-L2:    {level: 2, x: 95,  y: 310, kind: hoist, label: "the Level 2 hoist landing"}
+  L2-CORR:     {level: 2, x: 320, y: 310, kind: waypoint, label: "the Level 2 corridor"}
+  L2-DOOR:     {level: 2, x: 540, y: 310, kind: waypoint, label: "the Level 2 store door"}
+  L2-AISLE-1:  {level: 2, x: 570, y: 148, kind: waypoint}
+  L2-AISLE-2:  {level: 2, x: 570, y: 280, kind: waypoint}
+  L2-AISLE-3:  {level: 2, x: 570, y: 412, kind: waypoint}
+  L2-B1:       {level: 2, x: 740, y: 148, kind: shelf}
+  L2-B2:       {level: 2, x: 740, y: 280, kind: shelf}
+  L2-B3:       {level: 2, x: 740, y: 412, kind: shelf}
+  L2-STORE:    {level: 2, x: 720, y: 500, kind: area, label: "the Level 2 store"}
+  # level 3
+  HOIST-L3:    {level: 3, x: 95,  y: 310, kind: hoist, label: "the Level 3 hoist landing"}
+  L3-CORR:     {level: 3, x: 320, y: 310, kind: waypoint, label: "the Level 3 corridor"}
+  L3-DOOR:     {level: 3, x: 540, y: 308, kind: waypoint, label: "the Level 3 store door"}
+  L3-AISLE-1:  {level: 3, x: 570, y: 143, kind: waypoint}
+  L3-AISLE-2:  {level: 3, x: 570, y: 258, kind: waypoint}
+  L3-A1:       {level: 3, x: 740, y: 143, kind: shelf}
+  L3-A2:       {level: 3, x: 740, y: 258, kind: shelf}
+  L3-STORE:    {level: 3, x: 720, y: 305, kind: area, label: "the Level 3 store"}
+  L3-PRDOOR:   {level: 3, x: 540, y: 450, kind: waypoint, label: "the plant room door"}
+  L3-PR-01:    {level: 3, x: 720, y: 450, kind: room}
+  # cameras (drawn as camera icons; not routing nodes)
+  CAM-GATE-1:    {level: 0, x: 240, y: 80,  kind: camera}
+  CAM-GATE-2:    {level: 0, x: 240, y: 540, kind: camera}
+  CAM-POV:       {level: 0, x: 330, y: 230, kind: camera}
+  CAM-ENTRANCE:  {level: 0, x: 230, y: 330, kind: camera}
+  CAM-HOIST-3:   {level: 3, x: 150, y: 270, kind: camera}
+  CAM-AISLE-2:   {level: 2, x: 900, y: 520, kind: camera}
+  CAM-ROOM-L3PR: {level: 3, x: 900, y: 520, kind: camera}
+
+# Walking graph. A third value overrides the cost (hoist rides).
+graph:
+  - [GATE-1, YARD]
+  - [GATE-2, YARD]
+  - [YARD, LAYDOWN]
+  - [YARD, RECEIVING]
+  - [YARD, HOIST-L0]
+  - [RECEIVING, HOIST-L0]
+  - [HOIST-L0, CRANE]
+  - [HOIST-L0, HOIST-L2, 300]
+  - [HOIST-L0, HOIST-L3, 360]
+  - [HOIST-L2, HOIST-L3, 120]
+  - [HOIST-L2, L2-CORR]
+  - [L2-CORR, L2-DOOR]
+  - [L2-DOOR, L2-AISLE-1]
+  - [L2-DOOR, L2-AISLE-2]
+  - [L2-DOOR, L2-AISLE-3]
+  - [L2-AISLE-1, L2-B1]
+  - [L2-AISLE-2, L2-B2]
+  - [L2-AISLE-3, L2-B3]
+  - [L2-DOOR, L2-STORE]
+  - [HOIST-L3, L3-CORR]
+  - [L3-CORR, L3-DOOR]
+  - [L3-DOOR, L3-AISLE-1]
+  - [L3-DOOR, L3-AISLE-2]
+  - [L3-AISLE-1, L3-A1]
+  - [L3-AISLE-2, L3-A2]
+  - [L3-DOOR, L3-STORE]
+  - [L3-CORR, L3-PRDOOR]
+  - [L3-PRDOOR, L3-PR-01]
