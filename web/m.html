@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amber Phone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Red+Hat+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="/web/styles.css">
+</head>
+<body class="mobile">
+<header class="mtop">
+  <span class="brand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 21 7.2v3.1l-9-4.7-9 4.7V7.2z"/><path d="m12 9.4 9 4.7v3.1l-9 4.7-9-4.7v-3.1l9 4.7 6-3.1-6-3.2z" opacity=".85"/></svg></span>
+  <h1>Amber</h1>
+  <span style="flex:1"></span>
+  <select id="who" style="width:auto"><option>RCV-01</option><option>SUP-GATE</option><option>SUP-L2</option><option>SUP-L3</option><option>SUP-L4</option></select>
+</header>
+<div id="toasts"></div>
+<main class="stack">
+  <nav id="modes" class="seg">
+    <button data-mode="where" class="on">Where does this go?</button><button data-mode="receive">Receive delivery</button>
+    <button data-mode="damage">Report damage</button><button data-mode="equip">Verify equipment</button><button data-mode="map">Find it</button><button data-mode="ask">Ask Amber</button>
+  </nav>
+  <p class="muted small" id="secure-note"></p>
+
+  <section id="cam-wrap" class="stack">
+    <video id="video" playsinline muted></video>
+    <div class="row"><button class="primary" id="cam-start">Start camera</button><button id="cam-stop">Stop</button><span class="muted small" id="decoder"></span></div>
+  </section>
+
+  <section id="m-where" class="stack"><div id="where-out" class="muted">Point the rear camera at a carton label or a driver's gate pass. Only the decoded code leaves the phone.</div></section>
+
+  <section id="m-receive" class="stack hidden">
+    <label>Booking <select id="rc-del"></select></label>
+    <div class="row"><button id="rc-live">Count live (camera)</button>
+      <label class="btn">Load POV clip <input type="file" id="rc-file" accept="video/*" class="hidden"></label></div>
+    <div id="rc-progress" class="muted small"></div>
+    <div id="rc-codes"></div>
+    <div class="row"><button class="primary" id="rc-upload">Compare with delivery</button></div>
+    <div id="rc-out"></div>
+    <div class="row"><button id="rc-ok">Confirm receipt</button><button id="rc-exc">Confirm with exceptions</button></div>
+  </section>
+
+  <section id="m-damage" class="stack hidden">
+    <label>Carton code <input id="dm-code" placeholder="scan or type, e.g. BF1201"></label>
+    <label>Note <input id="dm-note" placeholder="corner crushed"></label>
+    <label>Photo of the box only <input type="file" id="dm-photo" accept="image/*" capture="environment"></label>
+    <button class="primary" id="dm-go">Report damage</button>
+    <div id="dm-out"></div>
+  </section>
+
+  <section id="m-equip" class="stack hidden">
+    <label>Equipment <select id="eq-key"><option value="KYE1:CH2EQP">CH-2 chiller</option><option value="KYE1:SWGRA1">SWGR-A switchgear</option></select></label>
+    <label>Nameplate photo <input type="file" id="eq-photo" accept="image/*" capture="environment"></label>
+    <button class="primary" id="eq-go">Read nameplate &amp; verify serial</button>
+    <label>Install check: room <select id="eq-room"><option>L1-ELEC-01</option><option>L3-PR-01</option><option>L4-PR-01</option></select></label>
+    <button id="eq-room-go">Check: is it in the right room?</button>
+    <div id="eq-out"></div>
+  </section>
+
+  <section id="m-map" class="stack hidden">
+    <div class="row"><input id="map-label" placeholder="Scan a shelf label (or type KYS1:L2-B3)" style="flex:1"><button id="map-here">Set</button></div>
+    <div class="muted small" id="map-here-note">You are here: the hoist landing of the level you pick. Scan a shelf or room label to change it.</div>
+    <div id="m-sitemap"></div>
+  </section>
+
+  <section id="m-ask" class="stack hidden">
+    <button class="primary talk" id="talk">Hold to talk</button>
+    <div class="row"><input id="ask-in" placeholder="or type: where are the AHU-3 dampers?"><button id="ask-go">Ask</button></div>
+    <div class="chat" id="ask-out"></div>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script src="/web/common.js"></script>
+<script src="/web/map.js"></script>
+<script src="/web/m.js"></script>
+</body>
+</html>
