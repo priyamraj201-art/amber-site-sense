@@ -1,0 +1,1018 @@
+{
+  "summary": {
+    "provider": "offline",
+    "model": "amber-offline",
+    "questions": 40,
+    "tool_accuracy": 1.0,
+    "fact_rate": 1.0,
+    "latency_ms": {
+      "p50": 3.3,
+      "p95": 52.5,
+      "mean": 11.2
+    },
+    "cost_usd": {
+      "total": 0.0,
+      "per_question": 0.0
+    },
+    "tokens": {
+      "in": 0,
+      "out": 0
+    },
+    "fallbacks": 0,
+    "target_tool_accuracy": 0.85
+  },
+  "rows": [
+    {
+      "id": 1,
+      "q": "open cctv 2",
+      "expected": [
+        "open_camera"
+      ],
+      "called": [
+        "open_camera"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "gate 2"
+      ],
+      "facts_hit": [
+        "gate 2"
+      ],
+      "answer": "Opening the Gate 2 (South) camera.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 4.7,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 2,
+      "q": "show me the hoist cam",
+      "expected": [
+        "open_camera"
+      ],
+      "called": [
+        "open_camera"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "hoist"
+      ],
+      "facts_hit": [
+        "hoist"
+      ],
+      "answer": "Opening the Level 3 hoist camera.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 3.4,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 3,
+      "q": "replay the truck at 2:30",
+      "expected": [
+        "play_clip"
+      ],
+      "called": [
+        "play_clip"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "Nothing was recorded near 2:30 am. The closest recorded moments are listed.",
+      "status": "unmatched",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 9.2,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 4,
+      "q": "did the ferguson stuff come",
+      "expected": [
+        "search_everything",
+        "vehicle_status",
+        "delivery_status",
+        "expected_arrivals"
+      ],
+      "called": [
+        "search_everything"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "arrived"
+      ],
+      "facts_hit": [
+        "arrived"
+      ],
+      "answer": "Yes \u2014 Ferguson valves + dampers arrived at Gate 1 (North) at 6:53 pm. Counted 5 of 6 boxes; missing 1.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 14.3,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 5,
+      "q": "that box near the hoist whose is it",
+      "expected": [
+        "search_everything",
+        "find_material",
+        "item_history"
+      ],
+      "called": [
+        "search_everything"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "hoist"
+      ],
+      "facts_hit": [
+        "hoist"
+      ],
+      "answer": "2 boxes were last seen at Level 3 hoist: Ball valves (2 in) from Ferguson, for Level 2, Shelf B2; CH-2 accessory kit from Trane, for Level 3, Shelf A1. Which one?",
+      "status": "needs_human",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 6.0,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 6,
+      "q": "anything stuck?",
+      "expected": [
+        "site_summary"
+      ],
+      "called": [
+        "site_summary"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "Stuck on the whole site: 2 trucks waiting to be received. Do first: Centrifugal chiller CH-2 is in the wrong room (Level 3). 6 open alerts in all.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 4.2,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 7,
+      "q": "what should I do first",
+      "expected": [
+        "site_summary"
+      ],
+      "called": [
+        "site_summary"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "chiller"
+      ],
+      "facts_hit": [
+        "chiller"
+      ],
+      "answer": "Stuck on the whole site: 2 trucks waiting to be received. Do first: Centrifugal chiller CH-2 is in the wrong room (Level 3). 6 open alerts in all.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 3.8,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 8,
+      "q": "only level 3 alerts",
+      "expected": [
+        "filter_view"
+      ],
+      "called": [
+        "filter_view"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "level 3"
+      ],
+      "facts_hit": [
+        "level 3"
+      ],
+      "answer": "Showing 2 open alerts for Level 3.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 0.8,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 9,
+      "q": "is the chiller in the right place",
+      "expected": [
+        "verify_equipment",
+        "search_everything",
+        "show_on_map",
+        "item_history"
+      ],
+      "called": [
+        "verify_equipment"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "wrong"
+      ],
+      "facts_hit": [
+        "wrong"
+      ],
+      "answer": "CH-2: Expected serial CH2-SN-77801, model CVHF-0500, install room Level 4 plant room; status wrong room. Not verified at receipt yet.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 0.4,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 10,
+      "q": "blink the shelf for the dampers",
+      "expected": [
+        "locate"
+      ],
+      "called": [
+        "locate"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "Level 2, Shelf B1 has no shelf light; highlighted on the virtual grid (last seen).",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 3.9,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 11,
+      "q": "the valves",
+      "expected": [
+        "search_everything",
+        "find_material",
+        "item_history",
+        "show_on_map"
+      ],
+      "called": [
+        "search_everything"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "ball",
+        "butterfly"
+      ],
+      "facts_hit": [
+        "ball",
+        "butterfly"
+      ],
+      "answer": "Several things match 'the valves': Ball valves (2 in), Butterfly valves (3 in). Which one?",
+      "status": "needs_human",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 7.3,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 12,
+      "q": "where are the ball valves",
+      "expected": [
+        "find_material",
+        "search_everything",
+        "show_on_map"
+      ],
+      "called": [
+        "find_material"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "level 3"
+      ],
+      "facts_hit": [
+        "level 3"
+      ],
+      "answer": "2in ball valve: BV2401 on Level 3, last seen 6:53 pm (confidence 0.80); BV2402 on Level 2, Shelf B2, last seen 6:53 pm (confidence 0.80). (confidence 0.76)",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 3.0,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 13,
+      "q": "and the other one?",
+      "expected": [
+        "find_material",
+        "search_everything",
+        "show_on_map",
+        "item_history"
+      ],
+      "called": [
+        "find_material"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "butterfly"
+      ],
+      "facts_hit": [
+        "butterfly"
+      ],
+      "answer": "3in butterfly valve: BF1201 on Level 2, Shelf B1, last seen 6:53 pm (confidence 0.80). (confidence 0.80)",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 3.3,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 14,
+      "q": "whats arriving at gate 1",
+      "expected": [
+        "expected_arrivals"
+      ],
+      "called": [
+        "expected_arrivals"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "DEL-2211 6:55 pm Gate 1 (North) (unloading); DEL-2190 6:58 pm Gate 2 (South) (wrong_gate)",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 1.1,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 15,
+      "q": "has DEL-2230 arrived",
+      "expected": [
+        "vehicle_status",
+        "search_everything",
+        "delivery_status"
+      ],
+      "called": [
+        "vehicle_status"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "not"
+      ],
+      "facts_hit": [
+        "not"
+      ],
+      "answer": "DEL-2230 not arrived yet; slot 5:53 pm-6:52 pm at Gate 2 (South).",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 1.3,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 16,
+      "q": "where are the AHU-3 dampers",
+      "expected": [
+        "find_material",
+        "search_everything",
+        "show_on_map"
+      ],
+      "called": [
+        "find_material"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "b1"
+      ],
+      "facts_hit": [
+        "b1"
+      ],
+      "answer": "AHU-3 damper kit: DM0401 on Level 2, Shelf B1, last seen 6:53 pm (confidence 0.80); DM0402 on Level 2, Shelf B3, last seen 6:53 pm (confidence 1.00). (confidence 0.76)",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 3.2,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 17,
+      "q": "light up BV2402",
+      "expected": [
+        "locate"
+      ],
+      "called": [
+        "locate"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "Blinking Level 2, Shelf B2 for BV2402 (last seen).",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 1.5,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 18,
+      "q": "why is this alert here",
+      "expected": [
+        "explain_alert"
+      ],
+      "called": [
+        "explain_alert"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "floor"
+      ],
+      "facts_hit": [
+        "floor"
+      ],
+      "answer": "Ball valves (2 in) are on the wrong floor. Seen at the Level 3 hoist at 6:53 pm. They go to Level 2, Shelf B2. Why: A camera at a floor's hoist saw the box arrive on a level it is not ordered for. Sent to Level 3 supervisor, Level 2 supervisor; not acknowledged yet. (confidence 0.60)",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 9.0,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 19,
+      "q": "explain the wrong room alert",
+      "expected": [
+        "explain_alert",
+        "list_open_alerts",
+        "search_everything"
+      ],
+      "called": [
+        "explain_alert"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "room"
+      ],
+      "facts_hit": [
+        "room"
+      ],
+      "answer": "Which alert? Pick one.",
+      "status": "needs_human",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 3.7,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 20,
+      "q": "what happened to the ball valves",
+      "expected": [
+        "item_history"
+      ],
+      "called": [
+        "item_history"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "hoist"
+      ],
+      "facts_hit": [
+        "hoist"
+      ],
+      "answer": "Ball valves (2 in): now wrong floor (1 of 2 boxes), stored (1 of 2 boxes). 6:53 pm Went up to Level 3 on the hoist; 6:53 pm Left Level 3 on the hoist; 6:53 pm Put on Level 2, Shelf B2; 6:53 pm Ball valves (2 in) are on the wrong floor. (confidence 0.80)",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 52.5,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 21,
+      "q": "show the dampers on the map",
+      "expected": [
+        "show_on_map"
+      ],
+      "called": [
+        "show_on_map"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "shelf"
+      ],
+      "facts_hit": [
+        "shelf"
+      ],
+      "answer": "AHU-3 damper kits: last seen on Level 2, Shelf B1 at 6:53 pm (Level 2 store camera, confidence 0.80); on Level 2, Shelf B3 at 6:53 pm (Level 2 store camera). Should be on Level 2, Shelf B2. (confidence 0.80)",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 25.1,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 22,
+      "q": "where is the chiller on the map",
+      "expected": [
+        "show_on_map"
+      ],
+      "called": [
+        "show_on_map"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "plant room"
+      ],
+      "facts_hit": [
+        "plant room"
+      ],
+      "answer": "Centrifugal chiller CH-2: last seen in Level 3 plant room at 6:53 pm (room camera tag check). Should be on Level 4 plant room (not on the map yet). The shaded circle means it was only seen passing there, not on a shelf.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 2.9,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 23,
+      "q": "pause all cameras",
+      "expected": [
+        "camera_control"
+      ],
+      "called": [
+        "camera_control"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "Pause all 7 cameras.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 0.2,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 24,
+      "q": "replay the plant room camera",
+      "expected": [
+        "camera_control",
+        "play_clip"
+      ],
+      "called": [
+        "camera_control"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "Replay the Level 3 plant room camera. Its events will fire again.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 4.4,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 25,
+      "q": "notify the L3 supervisor that the hoist is blocked",
+      "expected": [
+        "notify_role"
+      ],
+      "called": [
+        "notify_role"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "confirm"
+      ],
+      "facts_hit": [
+        "confirm"
+      ],
+      "answer": "Send to the Level 3 supervisor: \u201cthe hoist is blocked\u201d? Tap Confirm to send.",
+      "status": "needs_human",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 0.3,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 26,
+      "q": "tell the gate supervisor a truck is waiting at gate 2",
+      "expected": [
+        "notify_role"
+      ],
+      "called": [
+        "notify_role"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "confirm"
+      ],
+      "facts_hit": [
+        "confirm"
+      ],
+      "answer": "Send to the Gate supervisor: \u201ca truck is waiting at gate 2\u201d? Tap Confirm to send.",
+      "status": "needs_human",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 0.3,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 27,
+      "q": "how's my level",
+      "expected": [
+        "site_summary"
+      ],
+      "called": [
+        "site_summary"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "level 2"
+      ],
+      "facts_hit": [
+        "level 2"
+      ],
+      "answer": "Nothing stuck on Level 2: no alert is unacknowledged over 10 min, no truck waiting, nothing left over 2 h. Do first: AHU-3 damper kits are on the wrong shelf (Level 2).",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 2.0,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 28,
+      "q": "any problems here",
+      "expected": [
+        "site_summary",
+        "list_open_alerts",
+        "filter_view"
+      ],
+      "called": [
+        "site_summary"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "level 3"
+      ],
+      "facts_hit": [
+        "level 3"
+      ],
+      "answer": "Nothing stuck on Level 3: no alert is unacknowledged over 10 min, no truck waiting, nothing left over 2 h. Do first: Centrifugal chiller CH-2 is in the wrong room (Level 3). 2 open alerts in all.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 2.6,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 29,
+      "q": "show me wrong floor deliveries",
+      "expected": [
+        "filter_view"
+      ],
+      "called": [
+        "filter_view"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "Showing deliveries: Wrong floor.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 0.1,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 30,
+      "q": "open the south gate camera",
+      "expected": [
+        "open_camera"
+      ],
+      "called": [
+        "open_camera"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "gate 2"
+      ],
+      "facts_hit": [
+        "gate 2"
+      ],
+      "answer": "Opening the Gate 2 (South) camera.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 4.3,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 31,
+      "q": "bring up camera 1",
+      "expected": [
+        "open_camera"
+      ],
+      "called": [
+        "open_camera"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "gate 1"
+      ],
+      "facts_hit": [
+        "gate 1"
+      ],
+      "answer": "Opening the Gate 1 (North) camera.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 2.5,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 32,
+      "q": "play the clip of the ball valves on the hoist",
+      "expected": [
+        "play_clip"
+      ],
+      "called": [
+        "play_clip"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "hoist"
+      ],
+      "facts_hit": [
+        "hoist"
+      ],
+      "answer": "Playing Ball valves (2 in) at Level 3 hoist at 6:53 pm.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 15.8,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 33,
+      "q": "is DEL-2211 short",
+      "expected": [
+        "delivery_status",
+        "search_everything"
+      ],
+      "called": [
+        "delivery_status"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "missing"
+      ],
+      "facts_hit": [
+        "missing"
+      ],
+      "answer": "DEL-2211 unloading at 6:53 pm; POD counted 5 of 6, missing DM0402.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 1.7,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 34,
+      "q": "who's got the butterfly valves",
+      "expected": [
+        "search_everything",
+        "find_material",
+        "item_history",
+        "show_on_map"
+      ],
+      "called": [
+        "search_everything"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "b1"
+      ],
+      "facts_hit": [
+        "b1"
+      ],
+      "answer": "3in butterfly valve: BF1201 on Level 2, Shelf B1, last seen 6:53 pm (confidence 0.80). (confidence 0.80)",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 11.5,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 35,
+      "q": "check the CH-2 serial",
+      "expected": [
+        "verify_equipment"
+      ],
+      "called": [
+        "verify_equipment"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "77801"
+      ],
+      "facts_hit": [
+        "77801"
+      ],
+      "answer": "CH-2: Expected serial CH2-SN-77801, model CVHF-0500, install room Level 4 plant room; status wrong room. Not verified at receipt yet.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 0.7,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 36,
+      "q": "where does BF1201 go",
+      "expected": [
+        "where_does_this_go",
+        "find_material"
+      ],
+      "called": [
+        "where_does_this_go"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "b1"
+      ],
+      "facts_hit": [
+        "b1"
+      ],
+      "answer": "BF1201 \u00b7 3in butterfly valve \u00b7 Level 2 \u00b7 Level 2, Shelf B1",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 1.2,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 37,
+      "q": "open alerts on floor 2",
+      "expected": [
+        "list_open_alerts",
+        "filter_view"
+      ],
+      "called": [
+        "list_open_alerts"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "2 open alert(s): wrong shelf x1, unidentified object x1.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 0.7,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 38,
+      "q": "evidence pack for DEL-2211",
+      "expected": [
+        "evidence_pack"
+      ],
+      "called": [
+        "evidence_pack"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "Evidence pack for DEL-2211 ready: /output/evidence_DEL-2211_20261203_185318.zip",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 229.5,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 39,
+      "q": "what's on shelf B3",
+      "expected": [
+        "search_everything",
+        "find_material",
+        "show_on_map"
+      ],
+      "called": [
+        "search_everything"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "damper"
+      ],
+      "facts_hit": [
+        "damper"
+      ],
+      "answer": "Last seen at Level 2, Shelf B3: AHU-3 damper kits from Ferguson, for Level 2, Shelf B3. Delivery: Ferguson valves + dampers.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 5.1,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 40,
+      "q": "show level 2 on the map",
+      "expected": [
+        "filter_view",
+        "show_on_map"
+      ],
+      "called": [
+        "filter_view"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "Showing map: Level 2.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 0.2,
+      "cost_usd": 0.0,
+      "tokens": {}
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "summary": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "questions": 2,
+    "tool_accuracy": 1.0,
+    "fact_rate": 1.0,
+    "latency_ms": {
+      "p50": 8031.5,
+      "p95": 8031.5,
+      "mean": 5381.1
+    },
+    "cost_usd": {
+      "total": 0.00202,
+      "per_question": 0.001009
+    },
+    "tokens": {
+      "in": 6430,
+      "out": 36
+    },
+    "fallbacks": 1,
+    "target_tool_accuracy": 0.85
+  },
+  "rows": [
+    {
+      "id": 22,
+      "q": "where is the chiller on the map",
+      "expected": [
+        "show_on_map"
+      ],
+      "called": [
+        "show_on_map"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "plant room"
+      ],
+      "facts_hit": [
+        "plant room"
+      ],
+      "answer": "Centrifugal chiller CH-2: last seen in Level 3 plant room at 6:52 pm (room camera tag check). Should be on Level 4 plant room (not on the map yet). The shaded circle means it was only seen passing there, not on a shelf.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": true,
+      "fallback_reason": "TimeoutError: Gemini turn over 8 s",
+      "latency_ms": 8031.5,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 39,
+      "q": "what's on shelf B3",
+      "expected": [
+        "search_everything",
+        "find_material",
+        "show_on_map"
+      ],
+      "called": [
+        "find_material"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "damper"
+      ],
+      "facts_hit": [
+        "damper"
+      ],
+      "answer": "Shelf B3 has the AHU-3 damper kits from Ferguson for Level 2.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 2730.8,
+      "cost_usd": 0.002019,
+      "tokens": {
+        "in": 6430,
+        "out": 36
+      }
+    }
+  ]
+}

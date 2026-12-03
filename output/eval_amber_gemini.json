@@ -1,0 +1,1106 @@
+{
+  "summary": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "questions": 40,
+    "tool_accuracy": 0.95,
+    "fact_rate": 0.759,
+    "latency_ms": {
+      "p50": 4578.3,
+      "p95": 8020.8,
+      "mean": 4855.7
+    },
+    "cost_usd": {
+      "total": 0.06956,
+      "per_question": 0.001739
+    },
+    "tokens": {
+      "in": 218252,
+      "out": 1633
+    },
+    "fallbacks": 6,
+    "target_tool_accuracy": 0.85
+  },
+  "rows": [
+    {
+      "id": 1,
+      "q": "open cctv 2",
+      "expected": [
+        "open_camera"
+      ],
+      "called": [
+        "open_camera"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "gate 2"
+      ],
+      "facts_hit": [],
+      "answer": "Opening CCTV 2 for you now.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 2906.3,
+      "cost_usd": 0.001932,
+      "tokens": {
+        "in": 6205,
+        "out": 28
+      }
+    },
+    {
+      "id": 2,
+      "q": "show me the hoist cam",
+      "expected": [
+        "open_camera"
+      ],
+      "called": [
+        "open_camera"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "hoist"
+      ],
+      "facts_hit": [
+        "hoist"
+      ],
+      "answer": "I've opened the Level 3 hoist camera for you.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 7731.4,
+      "cost_usd": 0.001937,
+      "tokens": {
+        "in": 6197,
+        "out": 31
+      }
+    },
+    {
+      "id": 3,
+      "q": "replay the truck at 2:30",
+      "expected": [
+        "play_clip"
+      ],
+      "called": [
+        "play_clip"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "Nothing was recorded near 2:30. Did you mean the truck that arrived at Gate 1 (North) at 6:38 pm with Ferguson valves and dampers?",
+      "status": "unmatched",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 2809.2,
+      "cost_usd": 0.002089,
+      "tokens": {
+        "in": 6445,
+        "out": 62
+      }
+    },
+    {
+      "id": 4,
+      "q": "did the ferguson stuff come",
+      "expected": [
+        "search_everything",
+        "vehicle_status",
+        "delivery_status",
+        "expected_arrivals"
+      ],
+      "called": [
+        "search_everything"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "arrived"
+      ],
+      "facts_hit": [
+        "arrived"
+      ],
+      "answer": "Ferguson valves and dampers arrived at Gate 1 at 6:38 pm. Five of six boxes were counted, leaving one missing.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 3278.7,
+      "cost_usd": 0.002041,
+      "tokens": {
+        "in": 6436,
+        "out": 44
+      }
+    },
+    {
+      "id": 5,
+      "q": "that box near the hoist whose is it",
+      "expected": [
+        "search_everything",
+        "find_material",
+        "item_history"
+      ],
+      "called": [
+        "search_everything"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "hoist"
+      ],
+      "facts_hit": [
+        "hoist"
+      ],
+      "answer": "The hoist camera sees two boxes near the Level 3 hoist: the ball valves from Ferguson and the accessory kit from Trane. Which one are you looking for?",
+      "status": "needs_human",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 5093.1,
+      "cost_usd": 0.002104,
+      "tokens": {
+        "in": 6579,
+        "out": 52
+      }
+    },
+    {
+      "id": 6,
+      "q": "anything stuck?",
+      "expected": [
+        "site_summary"
+      ],
+      "called": [
+        "site_summary"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "Centrifugal chiller CH-2 is in the wrong room on Level 3, and two trucks are waiting at the gates. Do that first.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 2889.0,
+      "cost_usd": 0.002166,
+      "tokens": {
+        "in": 6894,
+        "out": 39
+      }
+    },
+    {
+      "id": 7,
+      "q": "what should I do first",
+      "expected": [
+        "site_summary"
+      ],
+      "called": [
+        "site_summary"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "chiller"
+      ],
+      "facts_hit": [
+        "chiller"
+      ],
+      "answer": "Stuck on the whole site: 2 trucks waiting to be received. Do first: Centrifugal chiller CH-2 is in the wrong room (Level 3). 6 open alerts in all.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": true,
+      "fallback_reason": "TimeoutError: Gemini turn over 8 s",
+      "latency_ms": 8016.3,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 8,
+      "q": "only level 3 alerts",
+      "expected": [
+        "filter_view"
+      ],
+      "called": [
+        "filter_view"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "level 3"
+      ],
+      "facts_hit": [
+        "level 3"
+      ],
+      "answer": "I've filtered the alerts to Level 3.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 3228.0,
+      "cost_usd": 0.001955,
+      "tokens": {
+        "in": 6240,
+        "out": 33
+      }
+    },
+    {
+      "id": 9,
+      "q": "is the chiller in the right place",
+      "expected": [
+        "verify_equipment",
+        "search_everything",
+        "show_on_map",
+        "item_history"
+      ],
+      "called": [
+        "search_everything"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "wrong"
+      ],
+      "facts_hit": [],
+      "answer": "Centrifugal chiller CH-2 is currently in the Level 3 plant room instead of the Level 4 plant room.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 2584.2,
+      "cost_usd": 0.002056,
+      "tokens": {
+        "in": 6510,
+        "out": 41
+      }
+    },
+    {
+      "id": 10,
+      "q": "blink the shelf for the dampers",
+      "expected": [
+        "locate"
+      ],
+      "called": [
+        "locate"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "The dampers are on Level 2, Shelf B1; I've highlighted them on the virtual grid.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 7969.2,
+      "cost_usd": 0.002,
+      "tokens": {
+        "in": 6324,
+        "out": 41
+      }
+    },
+    {
+      "id": 11,
+      "q": "the valves",
+      "expected": [
+        "search_everything",
+        "find_material",
+        "item_history",
+        "show_on_map"
+      ],
+      "called": [
+        "search_everything"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "ball",
+        "butterfly"
+      ],
+      "facts_hit": [
+        "ball",
+        "butterfly"
+      ],
+      "answer": "Several things match 'the valves': Ball valves (2 in), Butterfly valves (3 in). Which one?",
+      "status": "needs_human",
+      "provider": "offline-rules",
+      "fallback": true,
+      "fallback_reason": "TimeoutError: Gemini turn over 8 s",
+      "latency_ms": 8008.7,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 12,
+      "q": "where are the ball valves",
+      "expected": [
+        "find_material",
+        "search_everything",
+        "show_on_map"
+      ],
+      "called": [
+        "find_material"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "level 3"
+      ],
+      "facts_hit": [
+        "level 3"
+      ],
+      "answer": "The 2in ball valves are misplaced on Level 3 (location confidence 79% from the POV camera at 6:38 pm), though they belong on Level 2, shelf L2-B2.",
+      "status": "needs_human",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 2306.4,
+      "cost_usd": 0.002199,
+      "tokens": {
+        "in": 6773,
+        "out": 67
+      }
+    },
+    {
+      "id": 13,
+      "q": "and the other one?",
+      "expected": [
+        "find_material",
+        "search_everything",
+        "show_on_map",
+        "item_history"
+      ],
+      "called": [
+        "find_material"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "butterfly"
+      ],
+      "facts_hit": [
+        "butterfly"
+      ],
+      "answer": "3in butterfly valve: BF1201 on Level 2, Shelf B1, last seen 6:38 pm (confidence 0.79). (confidence 0.79)",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": true,
+      "fallback_reason": "TimeoutError: Gemini turn over 8 s",
+      "latency_ms": 8008.7,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 14,
+      "q": "whats arriving at gate 1",
+      "expected": [
+        "expected_arrivals"
+      ],
+      "called": [
+        "expected_arrivals"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "Coastline Freight is currently unloading 2-inch ball valves, butterfly valves, Y-strainers, and damper kits at Gate 1.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 4578.3,
+      "cost_usd": 0.002125,
+      "tokens": {
+        "in": 6674,
+        "out": 49
+      }
+    },
+    {
+      "id": 15,
+      "q": "has DEL-2230 arrived",
+      "expected": [
+        "vehicle_status",
+        "search_everything",
+        "delivery_status"
+      ],
+      "called": [
+        "vehicle_status"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "not"
+      ],
+      "facts_hit": [
+        "not"
+      ],
+      "answer": "DEL-2230 has not arrived yet; its slot at Gate 2 (South) was 5:38 pm to 6:37 pm.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 4084.5,
+      "cost_usd": 0.002035,
+      "tokens": {
+        "in": 6268,
+        "out": 62
+      }
+    },
+    {
+      "id": 16,
+      "q": "where are the AHU-3 dampers",
+      "expected": [
+        "find_material",
+        "search_everything",
+        "show_on_map"
+      ],
+      "called": [
+        "find_material"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "b1"
+      ],
+      "facts_hit": [
+        "b1"
+      ],
+      "answer": "Damper DM0402 is on Level 2, Shelf B3, but DM0401 is misplaced on Shelf B1 (confidence 0.79, seen by the POV camera at 6:38 pm).",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 6529.9,
+      "cost_usd": 0.002254,
+      "tokens": {
+        "in": 6930,
+        "out": 70
+      }
+    },
+    {
+      "id": 17,
+      "q": "light up BV2402",
+      "expected": [
+        "locate"
+      ],
+      "called": [
+        "locate"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "I've lit up Shelf B2 on Level 2 for BV2402.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 2579.3,
+      "cost_usd": 0.002004,
+      "tokens": {
+        "in": 6348,
+        "out": 40
+      }
+    },
+    {
+      "id": 18,
+      "q": "why is this alert here",
+      "expected": [
+        "explain_alert"
+      ],
+      "called": [
+        "explain_alert"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "floor"
+      ],
+      "facts_hit": [
+        "floor"
+      ],
+      "answer": "Ball valves (2 in) are on the wrong floor. Seen at the Level 3 hoist at 6:38 pm. They go to Level 2, Shelf B2. Why: A camera at a floor's hoist saw the box arrive on a level it is not ordered for. Sent to Level 3 supervisor, Level 2 supervisor; not acknowledged yet. (confidence 0.60)",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": true,
+      "fallback_reason": "TimeoutError: Gemini turn over 8 s",
+      "latency_ms": 8020.8,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 19,
+      "q": "explain the wrong room alert",
+      "expected": [
+        "explain_alert",
+        "list_open_alerts",
+        "search_everything"
+      ],
+      "called": [
+        "explain_alert"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "room"
+      ],
+      "facts_hit": [
+        "room"
+      ],
+      "answer": "Which alert? Pick one.",
+      "status": "needs_human",
+      "provider": "offline-rules",
+      "fallback": true,
+      "fallback_reason": "TimeoutError: Gemini turn over 8 s",
+      "latency_ms": 8023.3,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 20,
+      "q": "what happened to the ball valves",
+      "expected": [
+        "item_history"
+      ],
+      "called": [
+        "search_everything"
+      ],
+      "tool_ok": false,
+      "facts": [
+        "hoist"
+      ],
+      "facts_hit": [],
+      "answer": "There are two: 2in ball valve BV2401 is on Level 3 (location confidence 0.78), and BV2402 is stored on Level 2, Shelf B2 (location confidence 0.78), as seen by the camera at 6:38 pm. Which one would you like to check?",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 5868.1,
+      "cost_usd": 0.002303,
+      "tokens": {
+        "in": 6920,
+        "out": 91
+      }
+    },
+    {
+      "id": 21,
+      "q": "show the dampers on the map",
+      "expected": [
+        "show_on_map"
+      ],
+      "called": [
+        "show_on_map"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "shelf"
+      ],
+      "facts_hit": [
+        "shelf"
+      ],
+      "answer": "I\u2019ve pinned the dampers on the Level 2 map. The Level 2 store camera saw them on shelves B1 and B3 with 78% confidence, though they should be on Shelf B2.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 3022.1,
+      "cost_usd": 0.002092,
+      "tokens": {
+        "in": 6440,
+        "out": 64
+      }
+    },
+    {
+      "id": 22,
+      "q": "where is the chiller on the map",
+      "expected": [
+        "show_on_map"
+      ],
+      "called": [
+        "find_material"
+      ],
+      "tool_ok": false,
+      "facts": [
+        "plant room"
+      ],
+      "facts_hit": [],
+      "answer": "I couldn't find a chiller in the delivery or order records. Do you have a carton code, part number, or equipment tag for it?",
+      "status": "unmatched",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 3272.9,
+      "cost_usd": 0.001965,
+      "tokens": {
+        "in": 6158,
+        "out": 47
+      }
+    },
+    {
+      "id": 23,
+      "q": "pause all cameras",
+      "expected": [
+        "camera_control"
+      ],
+      "called": [
+        "camera_control"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "All cameras are paused.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 4908.2,
+      "cost_usd": 0.001915,
+      "tokens": {
+        "in": 6159,
+        "out": 27
+      }
+    },
+    {
+      "id": 24,
+      "q": "replay the plant room camera",
+      "expected": [
+        "camera_control",
+        "play_clip"
+      ],
+      "called": [
+        "camera_control"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "I've restarted the Level 3 plant room camera clip.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 2343.9,
+      "cost_usd": 0.001953,
+      "tokens": {
+        "in": 6202,
+        "out": 37
+      }
+    },
+    {
+      "id": 25,
+      "q": "notify the L3 supervisor that the hoist is blocked",
+      "expected": [
+        "notify_role"
+      ],
+      "called": [
+        "notify_role"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "confirm"
+      ],
+      "facts_hit": [
+        "confirm"
+      ],
+      "answer": "Tap Confirm to send that message to the Level 3 supervisor.",
+      "status": "needs_human",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 7138.3,
+      "cost_usd": 0.001993,
+      "tokens": {
+        "in": 6276,
+        "out": 44
+      }
+    },
+    {
+      "id": 26,
+      "q": "tell the gate supervisor a truck is waiting at gate 2",
+      "expected": [
+        "notify_role"
+      ],
+      "called": [
+        "notify_role"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "confirm"
+      ],
+      "facts_hit": [
+        "confirm"
+      ],
+      "answer": "I've set up the message for the gate supervisor. Tap Confirm to send.",
+      "status": "needs_human",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 4382.3,
+      "cost_usd": 0.002017,
+      "tokens": {
+        "in": 6290,
+        "out": 52
+      }
+    },
+    {
+      "id": 27,
+      "q": "how's my level",
+      "expected": [
+        "site_summary"
+      ],
+      "called": [
+        "site_summary"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "level 2"
+      ],
+      "facts_hit": [
+        "level 2"
+      ],
+      "answer": "Level 2 is clear of urgent issues, but the AHU-3 damper kits are on Shelf B1 instead of Shelf B2.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 3288.0,
+      "cost_usd": 0.002024,
+      "tokens": {
+        "in": 6398,
+        "out": 42
+      }
+    },
+    {
+      "id": 28,
+      "q": "any problems here",
+      "expected": [
+        "site_summary",
+        "list_open_alerts",
+        "filter_view"
+      ],
+      "called": [
+        "site_summary"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "level 3"
+      ],
+      "facts_hit": [
+        "level 3"
+      ],
+      "answer": "Centrifugal chiller CH-2 was seen in the Level 3 plant room at 6:38 pm, but it belongs on Level 4. There's also a pallet of ball valves on the wrong floor at the hoist.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 2920.0,
+      "cost_usd": 0.002105,
+      "tokens": {
+        "in": 6501,
+        "out": 62
+      }
+    },
+    {
+      "id": 29,
+      "q": "show me wrong floor deliveries",
+      "expected": [
+        "filter_view"
+      ],
+      "called": [
+        "filter_view"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "I've filtered the deliveries view to show the ones marked as wrong floor.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 4792.9,
+      "cost_usd": 0.001957,
+      "tokens": {
+        "in": 6173,
+        "out": 42
+      }
+    },
+    {
+      "id": 30,
+      "q": "open the south gate camera",
+      "expected": [
+        "open_camera"
+      ],
+      "called": [
+        "open_camera"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "gate 2"
+      ],
+      "facts_hit": [
+        "gate 2"
+      ],
+      "answer": "Opening the Gate 2 (South) camera.",
+      "status": "ok",
+      "provider": "offline-rules",
+      "fallback": true,
+      "fallback_reason": "TimeoutError: Gemini turn over 8 s",
+      "latency_ms": 8012.7,
+      "cost_usd": 0.0,
+      "tokens": {}
+    },
+    {
+      "id": 31,
+      "q": "bring up camera 1",
+      "expected": [
+        "open_camera"
+      ],
+      "called": [
+        "open_camera"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "gate 1"
+      ],
+      "facts_hit": [
+        "gate 1"
+      ],
+      "answer": "I've opened the Gate 1 (North) camera.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 2496.6,
+      "cost_usd": 0.001938,
+      "tokens": {
+        "in": 6201,
+        "out": 31
+      }
+    },
+    {
+      "id": 32,
+      "q": "play the clip of the ball valves on the hoist",
+      "expected": [
+        "play_clip"
+      ],
+      "called": [
+        "play_clip"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "hoist"
+      ],
+      "facts_hit": [],
+      "answer": "I've played the clip of the ball valves from the receiving camera at 6:38 pm.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 3245.5,
+      "cost_usd": 0.001972,
+      "tokens": {
+        "in": 6250,
+        "out": 39
+      }
+    },
+    {
+      "id": 33,
+      "q": "is DEL-2211 short",
+      "expected": [
+        "delivery_status",
+        "search_everything"
+      ],
+      "called": [
+        "delivery_status"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "missing"
+      ],
+      "facts_hit": [],
+      "answer": "Yes, delivery DEL-2211 is short one AHU-3 damper kit (code DM0402), according to the Gate 1 camera check at 6:38 pm.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 5724.5,
+      "cost_usd": 0.002338,
+      "tokens": {
+        "in": 7253,
+        "out": 65
+      }
+    },
+    {
+      "id": 34,
+      "q": "who's got the butterfly valves",
+      "expected": [
+        "search_everything",
+        "find_material",
+        "item_history",
+        "show_on_map"
+      ],
+      "called": [
+        "find_material"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "b1"
+      ],
+      "facts_hit": [
+        "b1"
+      ],
+      "answer": "The 3-inch butterfly valves are on Level 2, Shelf B1, as seen by the L2 camera at 6:38 pm (confidence 77%).",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 5508.7,
+      "cost_usd": 0.00211,
+      "tokens": {
+        "in": 6583,
+        "out": 54
+      }
+    },
+    {
+      "id": 35,
+      "q": "check the CH-2 serial",
+      "expected": [
+        "verify_equipment"
+      ],
+      "called": [
+        "verify_equipment"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "77801"
+      ],
+      "facts_hit": [
+        "77801"
+      ],
+      "answer": "CH-2 is currently in Level 3 plant room instead of its scheduled Level 4 plant room. Its expected serial is CH2-SN-77801.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 3600.8,
+      "cost_usd": 0.002066,
+      "tokens": {
+        "in": 6404,
+        "out": 58
+      }
+    },
+    {
+      "id": 36,
+      "q": "where does BF1201 go",
+      "expected": [
+        "where_does_this_go",
+        "find_material"
+      ],
+      "called": [
+        "where_does_this_go"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "b1"
+      ],
+      "facts_hit": [
+        "b1"
+      ],
+      "answer": "BF1201 goes to Level 2, Shelf B1.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 2922.8,
+      "cost_usd": 0.002001,
+      "tokens": {
+        "in": 6321,
+        "out": 42
+      }
+    },
+    {
+      "id": 37,
+      "q": "open alerts on floor 2",
+      "expected": [
+        "list_open_alerts",
+        "filter_view"
+      ],
+      "called": [
+        "filter_view"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "I've opened the Level 2 alerts on your screen.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 4868.7,
+      "cost_usd": 0.001956,
+      "tokens": {
+        "in": 6228,
+        "out": 35
+      }
+    },
+    {
+      "id": 38,
+      "q": "evidence pack for DEL-2211",
+      "expected": [
+        "evidence_pack"
+      ],
+      "called": [
+        "evidence_pack"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "The evidence pack for DEL-2211 is ready at `/output/evidence_DEL-2211_20261203_184917.zip`.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 4552.7,
+      "cost_usd": 0.002064,
+      "tokens": {
+        "in": 6330,
+        "out": 66
+      }
+    },
+    {
+      "id": 39,
+      "q": "what's on shelf B3",
+      "expected": [
+        "search_everything",
+        "find_material",
+        "show_on_map"
+      ],
+      "called": [
+        "find_material"
+      ],
+      "tool_ok": true,
+      "facts": [
+        "damper"
+      ],
+      "facts_hit": [],
+      "answer": "Shelf B3 has no matching items or cartons in the records. Did you mean a different shelf or part number?",
+      "status": "unmatched",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 4695.4,
+      "cost_usd": 0.001951,
+      "tokens": {
+        "in": 6161,
+        "out": 41
+      }
+    },
+    {
+      "id": 40,
+      "q": "show level 2 on the map",
+      "expected": [
+        "filter_view",
+        "show_on_map"
+      ],
+      "called": [
+        "filter_view"
+      ],
+      "tool_ok": true,
+      "facts": [],
+      "facts_hit": [],
+      "answer": "I've switched the map to Level 2 for you.",
+      "status": "ok",
+      "provider": "gemini",
+      "fallback": false,
+      "fallback_reason": null,
+      "latency_ms": 8015.8,
+      "cost_usd": 0.001942,
+      "tokens": {
+        "in": 6181,
+        "out": 35
+      }
+    }
+  ]
+}
