@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amber Site Sense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&family=Red+Hat+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 9.5h5v5h-5zM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 13l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.5h4.5a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8 6 12l4 4M6 12h10"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 11 5-3v8l-5-3z"/></symbol>
+    <symbol id="i-brand" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 21 7.2v3.1l-9-4.7-9 4.7V7.2z"/><path d="m12 9.4 9 4.7v3.1l-9 4.7-9-4.7v-3.1l9 4.7 6-3.1-6-3.2z" opacity=".85"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.3v.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/><path d="M8 5.3v4.4l4 2.3" opacity=".55"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <aside class="rail" aria-label="Main navigation">
+    <div class="brand" title="Amber Site Sense"><svg><use href="#i-brand"/></svg></div>
+    <nav id="tabs">
+      <button data-tab="live" class="on" title="Overview" aria-label="Overview"><svg><use href="#i-grid"/></svg></button>
+      <button data-tab="deliveries" class="narrow-only" title="Deliveries" aria-label="Deliveries"><svg><use href="#i-list"/></svg></button>
+      <button data-tab="gates" title="Gates" aria-label="Gates"><svg><use href="#i-truck"/></svg></button>
+      <button data-tab="alerts" title="Alerts" aria-label="Alerts"><svg><use href="#i-bell"/></svg><span class="badge hidden" id="nav-alerts"></span></button>
+      <button data-tab="cartons" title="Cartons" aria-label="Cartons"><svg><use href="#i-box"/></svg></button>
+      <button data-tab="equipment" title="Equipment" aria-label="Equipment"><svg><use href="#i-chip"/></svg></button>
+      <button data-tab="receive" title="Receive" aria-label="Receive"><svg><use href="#i-clip"/></svg></button>
+      <button data-tab="bim" title="3D site" aria-label="3D site"><svg><use href="#i-cube"/></svg></button>
+      <button data-tab="map" title="Find it map" aria-label="Find it map"><svg><use href="#i-map"/></svg></button>
+      <button data-tab="find" title="Find" aria-label="Find"><svg><use href="#i-search"/></svg></button>
+      <button data-tab="supervisors" title="Supervisors" aria-label="Supervisors"><svg><use href="#i-users"/></svg></button>
+    </nav>
+    <div class="rail-foot"><button id="reset" title="Reset demo: re-seed the sample project" aria-label="Reset demo"><svg><use href="#i-reset"/></svg></button></div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <h1 id="page-title">Overview</h1>
+      <span class="pill site" id="site">Harbor Point Medical Office (sample)</span>
+      <span class="spacer"></span>
+      <button class="icon-btn" id="top-find" title="Find material" aria-label="Find material"><svg><use href="#i-search"/></svg></button>
+      <button class="icon-btn" id="top-alerts" title="Alerts" aria-label="Alerts"><svg><use href="#i-bell"/></svg><span class="dot hidden" id="top-dot"></span></button>
+      <span class="profile" title="Kaya data sources are local mocks"><span class="avatar">K</span><span class="who">Kaya data · mock</span></span>
+    </header>
+    <div id="toasts" aria-live="polite"></div>
+    <div class="drawer-back hidden" id="drawer-back"></div>
+    <aside class="drawer hidden" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title">
+      <div class="dr-head"><div><div class="dr-status" id="dr-status"></div><h2 id="dr-title"></h2><div class="muted small" id="dr-sub"></div></div>
+        <button class="icon-btn" id="dr-close" aria-label="Close">✕</button></div>
+      <div class="player" id="player">
+        <img id="pl-img" alt="Camera clip around this event">
+        <div class="pl-banner" id="pl-banner"></div>
+        <div class="pl-none hidden" id="pl-none">No recording for this one.</div>
+        <div class="pl-bar"><button class="icon-btn" id="pl-toggle" aria-label="Play or pause clip"><svg><use href="#i-play"/></svg></button>
+          <input type="range" id="pl-seek" min="0" max="1" step="0.1" value="0" aria-label="Seek in clip">
+          <span class="mono small" id="pl-time">--</span></div>
+        <div class="muted small" id="pl-cam"></div>
+      </div>
+      <div class="dr-actions row"><button class="primary" id="dr-evidence">Evidence pack</button><button id="dr-live">Live camera</button><button class="danger" id="dr-report">Report a problem</button></div>
+      <h3 style="margin-top:18px">Journey</h3>
+      <ol class="journey" id="dr-journey"></ol>
+      <details class="more" id="dr-details"><summary>Details</summary><div id="dr-details-body"></div></details>
+      <p class="muted small">Clips are kept only around events, for a limited time, and only supervisors can open them.</p>
+    </aside>
+
+    <div class="content">
+      <main>
+        <section id="tab-live">
+          <div class="overview">
+            <div>
+              <div class="section-head"><h2>Gates today</h2></div>
+              <div class="hero" id="ov-hero"><div class="val">–</div><div class="sub">deliveries arrived</div></div>
+            </div>
+            <div>
+              <div class="section-head"><h2>Site status</h2></div>
+              <div class="stats" id="ov-stats"></div>
+            </div>
+          </div>
+          <div class="live-split">
+            <div class="live-cams">
+              <div class="section-head"><h2>Cameras</h2><span class="pill">Previews are live only, never stored</span></div>
+              <div class="grid" id="tiles"></div>
+            </div>
+            <div class="dl-home" id="dl-home-wide">
+              <div class="dl-panel" id="dl-panel">
+                <div class="section-head"><h2>Deliveries</h2><span class="seg" id="dl-day"><button data-day="today" class="on">Today</button><button data-day="all">All</button></span></div>
+                <div class="row dl-filters"><select id="dl-status" aria-label="Status"><option value="">Any status</option></select>
+                  <input id="dl-q" type="search" placeholder="Search items" aria-label="Search deliveries"></div>
+                <div class="dl-counts small muted" id="dl-counts"></div>
+                <div class="dl-list" id="dl-list"><p class="muted">Loading…</p></div>
+              </div>
+            </div>
+          </div>
+          <p class="muted small" style="margin-top:14px">Snapshots are crops of cartons, plates and tags only. No person class exists in the detector.</p>
+        </section>
+
+        <section id="tab-deliveries" class="hidden"><div class="dl-home" id="dl-home-narrow"></div></section>
+
+        <section id="tab-gates" class="hidden">
+          <div class="section-head"><h2>Today's bookings</h2><span class="pill">Last Mile calendar (mock)</span></div>
+          <div id="bookings" class="stack"></div>
+          <div class="section-head" style="margin-top:32px"><h2>Recent gate reads</h2></div>
+          <div id="reads" class="table-wrap"></div>
+        </section>
+
+        <section id="tab-alerts" class="hidden">
+          <div class="section-head"><h2>Alerts</h2>
+            <select id="f-zone" aria-label="Area"><option value="">Whole site</option><option value="Z-GATE">Gates</option><option value="Z-L1">Level 1</option><option value="Z-L2">Level 2</option><option value="Z-L3">Level 3</option><option value="Z-L4">Level 4</option></select>
+            <select id="f-type" aria-label="Kind"><option value="">All kinds</option></select>
+            <label class="row"><input type="checkbox" id="f-all"> Include resolved</label>
+          </div>
+          <div id="alerts" class="stack"></div>
+        </section>
+
+        <section id="tab-cartons" class="hidden">
+          <div class="section-head"><h2>Cartons</h2><span class="pill">Tap a row for its sightings</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Carton</th><th>Item / PO line</th><th>Destination</th><th>Status</th><th class="hide-sm">Last seen</th><th class="hide-sm">Location conf.</th></tr></thead><tbody id="cartons"></tbody></table></div>
+          <div id="carton-detail" style="margin-top:16px"></div>
+        </section>
+
+        <section id="tab-equipment" class="hidden">
+          <div class="section-head"><h2>OFCI equipment</h2></div>
+          <div id="equip" class="table-wrap"></div>
+          <div class="card tint-butter" style="margin-top:24px">
+            <h3>Verify a nameplate</h3>
+            <div class="row"><select id="eq-key"></select><input type="file" id="eq-photo" accept="image/*" style="width:auto"><input id="eq-serial" placeholder="or type the serial" style="width:200px"><button class="primary" id="eq-go">Verify</button></div>
+            <div class="muted small" style="margin-top:8px">Try data/samples/nameplate_ok.jpg and nameplate_wrong.jpg</div>
+            <div id="eq-out" style="margin-top:12px"></div>
+          </div>
+        </section>
+
+        <section id="tab-receive" class="hidden">
+          <div class="card tint-sky"><h3>Receive a delivery</h3>
+            <div class="row"><select id="rc-del"></select><button id="rc-status">Status</button><button class="primary" id="rc-ev">Evidence pack</button></div>
+            <p class="muted small">Proof-of-delivery counting runs on the phone (<a href="/m">/m</a>). Only codes and offsets leave the device; the clip is stored as proof.</p>
+            <div id="rc-out"></div>
+          </div>
+        </section>
+
+        <section id="tab-bim" class="hidden">
+          <div class="bim" id="bim">
+            <div class="bim-bar row">
+              <span class="seg bim-levels" aria-label="Level"></span>
+              <input class="bim-q" type="search" placeholder="Where is… (item or box code)" aria-label="Find an item in 3D">
+              <span class="pill">Dummy BIM model · generated from the site records</span>
+            </div>
+            <div class="bim-body">
+              <div class="bim-view"><div class="bim-loading muted">Loading 3D model…</div></div>
+              <aside class="bim-side"><div class="small muted" style="margin:0 4px 6px">Items on site</div><div class="bim-list"></div></aside>
+              <div class="bim-card hidden"></div>
+              <div class="bim-pip hidden"></div>
+              <div class="bim-steps hidden"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-map" class="hidden">
+          <div class="section-head"><h2>Find it</h2><span class="pill">Pins show where items were last seen</span>
+            <input id="map-label" placeholder="Scan or type a shelf label to set 'you are here'" aria-label="You are here label" style="max-width:320px"></div>
+          <div id="sitemap"></div>
+        </section>
+
+        <section id="tab-find" class="hidden">
+          <div class="card tint-sky"><div class="row"><input id="q" placeholder="Where are the AHU-3 dampers?" style="flex:1;min-width:200px"><button class="icon-btn" id="mic" title="Hold to talk" aria-label="Voice search"><svg><use href="#i-mic"/></svg></button><button class="primary" id="go">Find</button></div>
+            <div id="find-out" style="margin-top:12px"></div></div>
+          <div class="section-head" style="margin-top:32px"><h2>Shelf grid</h2><span class="chip info">blue = target</span><span class="chip crit">red = wrong shelf</span><span class="chip ok">green = confirmed</span></div>
+          <div id="shelfgrid" class="shelfgrid"></div>
+        </section>
+
+        <section id="tab-supervisors" class="hidden">
+          <div class="section-head"><h2>Supervisor network</h2><a class="pill" href="/s">Open supervisor app</a></div>
+          <div class="table-wrap"><table><thead><tr><th>Role</th><th>Zones</th><th>On shift</th><th>Backup</th><th>Open</th><th>Acked</th><th class="hide-sm">Escalations</th><th class="hide-sm">Median time-to-ack</th></tr></thead><tbody id="sups"></tbody></table></div>
+          <p class="muted small" style="margin-top:12px">Synthetic roles only (no real names).</p>
+        </section>
+      </main>
+
+      <aside class="amber" aria-label="Ask Amber">
+        <div class="amber-head">
+          <svg class="deco" viewBox="0 0 120 140" fill="none" stroke="#fff" stroke-width="1.2"><rect x="20" y="30" width="80" height="100" rx="10" transform="rotate(-12 60 80)"/><rect x="34" y="20" width="80" height="100" rx="10" transform="rotate(8 74 70)"/></svg>
+          <h2>Ask <span class="outlined">Amber</span> about the site</h2>
+          <p>Answers come only from site cameras and Kaya records, with sources. <span id="provider"></span></p>
+          <label class="as-role small">Asking as <select id="amber-role" aria-label="Your role"></select></label>
+        </div>
+        <div class="chips-q" id="quick">
+          <button>What should I do first?</button><button>Open cctv 2</button><button>Only level 3 alerts</button><button>The valves</button><button>Where are the AHU-3 dampers?</button>
+        </div>
+        <div class="chat" id="chat"></div>
+        <div class="chatbox"><button class="icon-btn" id="chat-mic" title="Hold to talk" aria-label="Ask by voice"><svg><use href="#i-mic"/></svg></button><input id="chat-in" placeholder="Has DEL-2230 arrived?" aria-label="Question for Amber"><button class="cta" id="chat-go">Ask</button></div>
+      </aside>
+    </div>
+  </div>
+</div>
+<script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="/web/common.js"></script>
+<script src="/web/map.js"></script>
+<script src="/web/app.js"></script>
+<script type="module" src="/web/bim.js"></script>
+</body>
+</html>
