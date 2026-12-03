@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amber Supervisor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Red+Hat+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="/web/styles.css">
+</head>
+<body class="mobile">
+<header class="mtop">
+  <span class="brand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 21 7.2v3.1l-9-4.7-9 4.7V7.2z"/><path d="m12 9.4 9 4.7v3.1l-9 4.7-9-4.7v-3.1l9 4.7 6-3.1-6-3.2z" opacity=".85"/></svg></span>
+  <h1>Supervisor</h1>
+  <select id="role" style="width:auto"></select>
+  <span style="flex:1"></span>
+  <label class="row small"><input type="checkbox" id="voice" style="width:auto"> speak</label>
+</header>
+<div id="toasts"></div>
+<main>
+  <nav id="tabs" class="seg" style="margin-bottom:14px">
+    <button data-tab="inbox" class="on">Inbox <span id="n-inbox" class="chip"></span></button>
+    <button data-tab="feed">Floor feed</button><button data-tab="post">Post alert</button><button data-tab="ask">Ask Amber</button>
+  </nav>
+  <section id="tab-inbox" class="stack"></section>
+  <section id="tab-feed" class="stack hidden"></section>
+  <section id="tab-ask" class="hidden stack">
+    <button class="primary talk" id="talk">Hold to talk</button>
+    <div class="row"><input id="ask-in" placeholder="or type: what should I do first?" style="flex:1"><button id="ask-go">Ask</button></div>
+    <div class="chat" id="chat"></div>
+    <div id="s-map" class="hidden"></div>
+  </section>
+  <section id="tab-post" class="hidden">
+    <div class="card tint-sky stack">
+      <label>Type <select id="p-type"></select></label>
+      <label>Zone <select id="p-zone"><option value="Z-GATE">Gates</option><option value="Z-L1">Level 1</option><option value="Z-L2">Level 2</option><option value="Z-L3">Level 3</option><option value="Z-L4">Level 4</option></select></label>
+      <label>Note <textarea id="p-note" rows="3" placeholder="What did you see?"></textarea></label>
+      <label>Carton code (optional) <input id="p-carton" placeholder="BV2401"></label>
+      <label>Photo of the material only (no people) <input type="file" id="p-photo" accept="image/*" capture="environment"></label>
+      <button class="primary" id="p-go">Post to zone supervisors</button>
+      <div id="p-out"></div>
+    </div>
+  </section>
+</main>
+<script src="/web/common.js"></script>
+<script src="/web/map.js"></script>
+<script src="/web/s.js"></script>
+</body>
+</html>
