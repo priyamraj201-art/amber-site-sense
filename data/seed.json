@@ -1,0 +1,67 @@
+{
+  "_note": "SYNTHETIC sample project. All suppliers, plates, roles and serials are made up. Times are minutes relative to seed time.",
+  "project": {"id": "PRJ-HPMO", "name": "Harbor Point Medical Office (sample)"},
+  "facilities": [
+    {"id": "FAC-L0", "name": "Gate / Laydown", "level": 0},
+    {"id": "FAC-L2", "name": "Floor 2 Store", "level": 2},
+    {"id": "FAC-L3", "name": "Floor 3 Store", "level": 3}
+  ],
+  "gates": [
+    {"id": "GATE-1", "name": "Gate 1 North", "camera_id": "CAM-GATE-1", "zone_id": "Z-GATE", "allowed_vehicle_classes": ["small_truck", "van"], "display_name": "Gate 1 (North)"},
+    {"id": "GATE-2", "name": "Gate 2 South", "camera_id": "CAM-GATE-2", "zone_id": "Z-GATE", "allowed_vehicle_classes": ["heavy", "crane", "small_truck"], "display_name": "Gate 2 (South)"}
+  ],
+  "shelves": [
+    {"id": "L2-B1", "facility_id": "FAC-L2", "level": 2, "code": "L2-B1", "marker_id": 1, "light_device_id": null, "display_name": "Level 2, Shelf B1"},
+    {"id": "L2-B2", "facility_id": "FAC-L2", "level": 2, "code": "L2-B2", "marker_id": 2, "light_device_id": "shelf-light-01", "display_name": "Level 2, Shelf B2"},
+    {"id": "L2-B3", "facility_id": "FAC-L2", "level": 2, "code": "L2-B3", "marker_id": 3, "light_device_id": "shelf-light-02", "display_name": "Level 2, Shelf B3"},
+    {"id": "L3-A1", "facility_id": "FAC-L3", "level": 3, "code": "L3-A1", "marker_id": 11, "light_device_id": null, "display_name": "Level 3, Shelf A1"},
+    {"id": "L3-A2", "facility_id": "FAC-L3", "level": 3, "code": "L3-A2", "marker_id": 12, "light_device_id": null, "display_name": "Level 3, Shelf A2"}
+  ],
+  "rooms": [
+    {"id": "L1-ELEC-01", "level": 1, "code": "L1-ELEC-01", "marker_id": 30, "name": "Level 1 electrical room", "display_name": "Level 1 electrical room"},
+    {"id": "L3-PR-01", "level": 3, "code": "L3-PR-01", "marker_id": 31, "name": "Level 3 plant room", "display_name": "Level 3 plant room"},
+    {"id": "L4-PR-01", "level": 4, "code": "L4-PR-01", "marker_id": 32, "name": "Level 4 plant room", "display_name": "Level 4 plant room"}
+  ],
+  "purchase_orders": [
+    {"id": "PO-1077", "po_number": "PO-1077", "supplier": "Ferguson (sample)", "lines": [
+      {"line": 1, "part_number": "BV-200-SS", "description": "2in ball valve", "qty": 24},
+      {"line": 2, "part_number": "BF-300-LUG", "description": "3in butterfly valve", "qty": 12},
+      {"line": 3, "part_number": "YS-250", "description": "Y strainer", "qty": 6},
+      {"line": 4, "part_number": "AHU3-DMP", "description": "AHU-3 damper kit", "qty": 4}
+    ]},
+    {"id": "PO-1042", "po_number": "PO-1042", "supplier": "Trane (sample)", "lines": [
+      {"line": 1, "part_number": "CVHF-0500", "description": "Centrifugal chiller CH-2", "qty": 1},
+      {"line": 2, "part_number": "CH2-ACC", "description": "CH-2 accessory kit", "qty": 2}
+    ]},
+    {"id": "PO-1100", "po_number": "PO-1100", "supplier": "Northwind Electrical (sample)", "lines": [
+      {"line": 1, "part_number": "SWGR-480-A", "description": "480V switchgear lineup SWGR-A", "qty": 1}
+    ]}
+  ],
+  "deliveries": [
+    {"id": "DEL-2211", "event_name": "Ferguson valves + dampers", "po_ids": ["PO-1077"], "storage_facility_id": "FAC-L2",
+     "booking": {"id": "BK-2211", "carrier": "Coastline Freight (sample)", "expected_plate": "KY01AB1234", "driver_id": "DRV-0007",
+                 "pass_code": "KYV1:P2211A", "expected_gate_id": "GATE-1", "slot_start_min": 2, "slot_end_min": 30,
+                 "needs_hoist": true, "needs_crane": false}},
+    {"id": "DEL-2190", "event_name": "Trane chiller CH-2", "po_ids": ["PO-1042"], "storage_facility_id": "FAC-L3",
+     "booking": {"id": "BK-2190", "carrier": "Heavy Haul Co (sample)", "expected_plate": "KY02CD5678", "driver_id": "DRV-0012",
+                 "pass_code": "KYV1:P2190B", "expected_gate_id": "GATE-2", "slot_start_min": 5, "slot_end_min": 40,
+                 "needs_hoist": false, "needs_crane": true}},
+    {"id": "DEL-2230", "event_name": "Northwind switchgear SWGR-A", "po_ids": ["PO-1100"], "storage_facility_id": "FAC-L0",
+     "booking": {"id": "BK-2230", "carrier": "Volt Logistics (sample)", "expected_plate": "KY03EF9012", "driver_id": "DRV-0021",
+                 "pass_code": "KYV1:P2230C", "expected_gate_id": "GATE-2", "slot_start_min": -60, "slot_end_min": -1,
+                 "needs_hoist": false, "needs_crane": true}}
+  ],
+  "cartons": [
+    {"label": "BV2401", "delivery_id": "DEL-2211", "po": "PO-1077", "line": 1, "qty": 12, "dest_facility": "FAC-L2", "dest_level": 2, "dest_shelf": "L2-B2"},
+    {"label": "BV2402", "delivery_id": "DEL-2211", "po": "PO-1077", "line": 1, "qty": 12, "dest_facility": "FAC-L2", "dest_level": 2, "dest_shelf": "L2-B2"},
+    {"label": "BF1201", "delivery_id": "DEL-2211", "po": "PO-1077", "line": 2, "qty": 12, "dest_facility": "FAC-L2", "dest_level": 2, "dest_shelf": "L2-B1"},
+    {"label": "YS0601", "delivery_id": "DEL-2211", "po": "PO-1077", "line": 3, "qty": 6,  "dest_facility": "FAC-L2", "dest_level": 2, "dest_shelf": "L2-B1"},
+    {"label": "DM0401", "delivery_id": "DEL-2211", "po": "PO-1077", "line": 4, "qty": 2,  "dest_facility": "FAC-L2", "dest_level": 2, "dest_shelf": "L2-B2"},
+    {"label": "DM0402", "delivery_id": "DEL-2211", "po": "PO-1077", "line": 4, "qty": 2,  "dest_facility": "FAC-L2", "dest_level": 2, "dest_shelf": "L2-B3"},
+    {"label": "CH0201", "delivery_id": "DEL-2190", "po": "PO-1042", "line": 2, "qty": 1,  "dest_facility": "FAC-L3", "dest_level": 3, "dest_shelf": "L3-A1"},
+    {"label": "CH0202", "delivery_id": "DEL-2190", "po": "PO-1042", "line": 2, "qty": 1,  "dest_facility": "FAC-L3", "dest_level": 3, "dest_shelf": "L3-A1"}
+  ],
+  "lift_bookings": [
+    {"id": "CRN-01", "resource": "crane", "purpose": "steel lift (sample)", "slot_start_min": 10, "slot_end_min": 25}
+  ]
+}
