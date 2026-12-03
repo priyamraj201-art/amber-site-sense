@@ -1,0 +1,78 @@
+{
+  "video": "videos\\04_gate_vehicles.mp4",
+  "camera": "CAM-GATE-1",
+  "processed_frames": 141,
+  "processing_fps": 5.0,
+  "wall_s": 5.7,
+  "realtime_capacity_fps": 28.8,
+  "mean_latency_ms": 34.7,
+  "p95_latency_ms": 52.3,
+  "qr_read_rate": 0.312,
+  "cartons_read": [],
+  "plates": {
+    "vehicles": 4,
+    "matched": 2,
+    "needs_human": 1,
+    "unmatched": 1
+  },
+  "alerts": [
+    {
+      "id": 6,
+      "type": "unexpected_vehicle",
+      "status": "open",
+      "message": "Unexpected vehicle at Gate 1 North: plate does not match any expected booking (or match is not unique). Not matched to any booking - check paperwork at the gate.",
+      "routed_to": [
+        "SUP-GATE"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "vehicle_wrong_gate",
+      "status": "open",
+      "message": "DEL-2190 (KY02CD5678) is at Gate 1 North. It is booked for Gate 2 South (crane access). Redirect.",
+      "routed_to": [
+        "SUP-GATE"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "vehicle_arrived",
+      "status": "open",
+      "message": "Vehicle KY01AB1234 (DEL-2211, Ferguson) arrived at Gate 1 North at 14:18 with 6 cartons: 2in ball valve x24; 3in butterfly valve x12; Y strainer x6; AHU-3 damper kit x4 -> Floor 2 Store.",
+      "routed_to": [
+        "SUP-GATE",
+        "SUP-L2"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "vehicle_needs_confirm",
+      "status": "resolved",
+      "message": "Confirm: is this KY01AB1234 for DEL-2211? (read 'KYO1AB1234' at Gate 1 North)",
+      "routed_to": [
+        "SUP-GATE"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "vehicle_cannot_determine",
+      "status": "open",
+      "message": "Cannot determine whether DEL-2230 arrived: Gate 2 South camera was offline (0% uptime) during its 13:17-14:16 slot.",
+      "routed_to": [
+        "LEAD-LOG",
+        "RCV-01"
+      ]
+    },
+    {
+      "id": 1,
+      "type": "slot_conflict",
+      "status": "open",
+      "message": "DEL-2190 needs the crane 14:22-14:57, but it is booked for 'steel lift (sample)' 14:27-14:42.",
+      "routed_to": [
+        "SUP-GATE",
+        "LEAD-LOG"
+      ]
+    }
+  ],
+  "detector": null
+}

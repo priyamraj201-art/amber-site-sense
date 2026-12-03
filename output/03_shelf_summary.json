@@ -1,0 +1,61 @@
+{
+  "video": "videos\\03_shelf.mp4",
+  "camera": "CAM-AISLE-2",
+  "processed_frames": 150,
+  "processing_fps": 5.0,
+  "wall_s": 3.8,
+  "realtime_capacity_fps": 59.6,
+  "mean_latency_ms": 16.8,
+  "p95_latency_ms": 28.6,
+  "qr_read_rate": 0.105,
+  "cartons_read": [
+    "KYC1:DM0401"
+  ],
+  "plates": {
+    "vehicles": 0,
+    "matched": 0,
+    "needs_human": 0,
+    "unmatched": 0
+  },
+  "alerts": [
+    {
+      "id": 4,
+      "type": "vehicle_not_arrived",
+      "status": "open",
+      "message": "DEL-2230 (Volt Logistics) has not arrived. Slot 13:18-14:17 at Gate 2 South has passed; no matching vehicle at any gate.",
+      "routed_to": [
+        "LEAD-LOG",
+        "RCV-01"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "wrong_shelf",
+      "status": "resolved",
+      "message": "DM0401 (AHU-3 damper kit) is resting on L2-B3. It belongs on L2-B2. Move it.",
+      "routed_to": [
+        "SUP-L2"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "unidentified_object",
+      "status": "open",
+      "message": "Unlabelled box on L2-B1, not in any record. Scan it or label it.",
+      "routed_to": [
+        "SUP-L2"
+      ]
+    },
+    {
+      "id": 1,
+      "type": "slot_conflict",
+      "status": "open",
+      "message": "DEL-2190 needs the crane 14:23-14:58, but it is booked for 'steel lift (sample)' 14:28-14:43.",
+      "routed_to": [
+        "SUP-GATE",
+        "LEAD-LOG"
+      ]
+    }
+  ],
+  "detector": "classic(hsv-contour)+iou-tracker"
+}

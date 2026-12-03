@@ -1,0 +1,55 @@
+{
+  "video": "videos\\02_wrong_floor.mp4",
+  "camera": "CAM-HOIST-3",
+  "processed_frames": 78,
+  "processing_fps": 5.0,
+  "wall_s": 1.0,
+  "realtime_capacity_fps": 134.9,
+  "mean_latency_ms": 7.4,
+  "p95_latency_ms": 14.9,
+  "qr_read_rate": 0.564,
+  "cartons_read": [
+    "KYC1:BV2401",
+    "KYC1:BV2402",
+    "KYC1:CH0201"
+  ],
+  "plates": {
+    "vehicles": 0,
+    "matched": 0,
+    "needs_human": 0,
+    "unmatched": 0
+  },
+  "alerts": [
+    {
+      "id": 3,
+      "type": "vehicle_not_arrived",
+      "status": "open",
+      "message": "DEL-2230 (Volt Logistics) has not arrived. Slot 13:17-14:16 at Gate 2 South has passed; no matching vehicle at any gate.",
+      "routed_to": [
+        "LEAD-LOG",
+        "RCV-01"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "wrong_floor",
+      "status": "open",
+      "message": "BV2401 (2in ball valve) is on Level 3 (Hoist landing L3). It belongs on Level 2, shelf L2-B2.",
+      "routed_to": [
+        "SUP-L3",
+        "SUP-L2"
+      ]
+    },
+    {
+      "id": 1,
+      "type": "slot_conflict",
+      "status": "open",
+      "message": "DEL-2190 needs the crane 14:22-14:57, but it is booked for 'steel lift (sample)' 14:27-14:42.",
+      "routed_to": [
+        "SUP-GATE",
+        "LEAD-LOG"
+      ]
+    }
+  ],
+  "detector": null
+}

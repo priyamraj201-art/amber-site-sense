@@ -1,0 +1,52 @@
+{
+  "video": "videos\\05_install_room.mp4",
+  "camera": "CAM-ROOM-L3PR",
+  "processed_frames": 50,
+  "processing_fps": 5.0,
+  "wall_s": 0.8,
+  "realtime_capacity_fps": 85.8,
+  "mean_latency_ms": 11.6,
+  "p95_latency_ms": 13.7,
+  "qr_read_rate": 1.0,
+  "cartons_read": [],
+  "plates": {
+    "vehicles": 0,
+    "matched": 0,
+    "needs_human": 0,
+    "unmatched": 0
+  },
+  "alerts": [
+    {
+      "id": 3,
+      "type": "vehicle_not_arrived",
+      "status": "open",
+      "message": "DEL-2230 (Volt Logistics) has not arrived. Slot 13:17-14:16 at Gate 2 South has passed; no matching vehicle at any gate.",
+      "routed_to": [
+        "LEAD-LOG",
+        "RCV-01"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "slot_conflict",
+      "status": "open",
+      "message": "DEL-2190 needs the crane 14:22-14:57, but it is booked for 'steel lift (sample)' 14:27-14:42.",
+      "routed_to": [
+        "SUP-GATE",
+        "LEAD-LOG"
+      ]
+    },
+    {
+      "id": 1,
+      "type": "wrong_room",
+      "status": "open",
+      "message": "CH-2 Centrifugal chiller (serial CH2-SN-77801) is in L3-PR-01. It is scheduled for L4-PR-01. Stop install.",
+      "routed_to": [
+        "SUP-L3",
+        "SUP-L4",
+        "PM-01"
+      ]
+    }
+  ],
+  "detector": null
+}

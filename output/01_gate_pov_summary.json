@@ -1,0 +1,58 @@
+{
+  "video": "videos\\01_gate_pov.mp4",
+  "camera": "CAM-POV",
+  "processed_frames": 70,
+  "processing_fps": 5.0,
+  "wall_s": 1.2,
+  "realtime_capacity_fps": 83.1,
+  "mean_latency_ms": 12.0,
+  "p95_latency_ms": 22.9,
+  "qr_read_rate": 0.571,
+  "cartons_read": [
+    "KYC1:BF1201",
+    "KYC1:BV2401",
+    "KYC1:BV2402",
+    "KYC1:DM0401",
+    "KYC1:YS0601"
+  ],
+  "plates": {
+    "vehicles": 0,
+    "matched": 0,
+    "needs_human": 0,
+    "unmatched": 0
+  },
+  "alerts": [
+    {
+      "id": 3,
+      "type": "short_delivery",
+      "status": "open",
+      "message": "DEL-2211 short: expected 6, counted 5. Missing DM0402 (AHU-3 damper kit).",
+      "routed_to": [
+        "SUP-GATE",
+        "LEAD-LOG",
+        "PM-01"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "vehicle_not_arrived",
+      "status": "open",
+      "message": "DEL-2230 (Volt Logistics) has not arrived. Slot 13:17-14:16 at Gate 2 South has passed; no matching vehicle at any gate.",
+      "routed_to": [
+        "LEAD-LOG",
+        "RCV-01"
+      ]
+    },
+    {
+      "id": 1,
+      "type": "slot_conflict",
+      "status": "open",
+      "message": "DEL-2190 needs the crane 14:22-14:57, but it is booked for 'steel lift (sample)' 14:27-14:42.",
+      "routed_to": [
+        "SUP-GATE",
+        "LEAD-LOG"
+      ]
+    }
+  ],
+  "detector": null
+}
