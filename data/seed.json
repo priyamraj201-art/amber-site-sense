@@ -35,6 +35,9 @@
     ]},
     {"id": "PO-1100", "po_number": "PO-1100", "supplier": "Northwind Electrical (sample)", "lines": [
       {"line": 1, "part_number": "SWGR-480-A", "description": "480V switchgear lineup SWGR-A", "qty": 1}
+    ]},
+    {"id": "PO-1120", "po_number": "PO-1120", "supplier": "Pacific Ductwork (sample)", "lines": [
+      {"line": 1, "part_number": "DUCT-300", "description": "Spiral ducting bundle", "qty": 10}
     ]}
   ],
   "deliveries": [
@@ -49,7 +52,11 @@
     {"id": "DEL-2230", "event_name": "Northwind switchgear SWGR-A", "po_ids": ["PO-1100"], "storage_facility_id": "FAC-L0",
      "booking": {"id": "BK-2230", "carrier": "Volt Logistics (sample)", "expected_plate": "KY03EF9012", "driver_id": "DRV-0021",
                  "pass_code": "KYV1:P2230C", "expected_gate_id": "GATE-2", "slot_start_min": -60, "slot_end_min": -1,
-                 "needs_hoist": false, "needs_crane": true}}
+                 "needs_hoist": false, "needs_crane": true}},
+    {"id": "DEL-2245", "event_name": "Pacific Ductwork delivery", "po_ids": ["PO-1120"], "storage_facility_id": "FAC-L0",
+     "booking": {"id": "BK-2245", "carrier": "Metro Haulage (sample)", "expected_plate": "93H07560", "driver_id": "DRV-0031",
+                 "pass_code": "KYV1:P2245D", "expected_gate_id": "GATE-1", "slot_start_min": 0, "slot_end_min": 45,
+                 "needs_hoist": false, "needs_crane": false}}
   ],
   "cartons": [
     {"label": "BV2401", "delivery_id": "DEL-2211", "po": "PO-1077", "line": 1, "qty": 12, "dest_facility": "FAC-L2", "dest_level": 2, "dest_shelf": "L2-B2"},
