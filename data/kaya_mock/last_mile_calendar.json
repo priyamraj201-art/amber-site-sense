@@ -1,0 +1,63 @@
+{
+  "_MOCK": "MOCK Last Mile calendar. Kaya's real API is not public; Amber writes arrivals here.",
+  "generated_at": "2026-12-03T20:51:35+05:30",
+  "bookings": [
+    {
+      "booking_id": "BK-2211",
+      "delivery_id": "DEL-2211",
+      "carrier": "Coastline Freight (sample)",
+      "gate": "GATE-1",
+      "slot_start": "2026-12-03T20:53:35+05:30",
+      "slot_end": "2026-12-03T21:21:35+05:30",
+      "status": "arrived",
+      "actual_arrival": "2026-12-03T20:52:06+05:30",
+      "actual_gate": "GATE-1",
+      "exceptions": [
+        {
+          "at": "2026-12-03T20:52:34+05:30",
+          "note": "DEL-2211 short: expected 6, counted 5. Missing DM0402 (AHU-3 damper kit)."
+        }
+      ],
+      "updated_by": "amber-site-sense",
+      "updated_at": "2026-12-03T20:52:34+05:30"
+    },
+    {
+      "booking_id": "BK-2190",
+      "delivery_id": "DEL-2190",
+      "carrier": "Heavy Haul Co (sample)",
+      "gate": "GATE-2",
+      "slot_start": "2026-12-03T20:56:35+05:30",
+      "slot_end": "2026-12-03T21:31:35+05:30",
+      "status": "wrong_gate",
+      "actual_arrival": "2026-12-03T20:52:14+05:30",
+      "actual_gate": "GATE-1",
+      "exceptions": [
+        {
+          "at": "2026-12-03T20:52:14+05:30",
+          "note": "arrived at Gate 1 North, booked for Gate 2 South"
+        }
+      ],
+      "updated_by": "amber-site-sense",
+      "updated_at": "2026-12-03T20:52:14+05:30"
+    },
+    {
+      "booking_id": "BK-2230",
+      "delivery_id": "DEL-2230",
+      "carrier": "Volt Logistics (sample)",
+      "gate": "GATE-2",
+      "slot_start": "2026-12-03T19:51:35+05:30",
+      "slot_end": "2026-12-03T20:50:35+05:30",
+      "status": "not_arrived",
+      "actual_arrival": null,
+      "actual_gate": null,
+      "exceptions": [
+        {
+          "at": "2026-12-03T20:51:40+05:30",
+          "note": "DEL-2230 (Volt Logistics) has not arrived. Slot 19:51-20:50 at Gate 2 South has passed; no matching vehicle at any gate."
+        }
+      ],
+      "updated_by": "amber-site-sense",
+      "updated_at": "2026-12-03T20:51:40+05:30"
+    }
+  ]
+}

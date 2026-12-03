@@ -1,0 +1,39 @@
+{
+  "_MOCK": "MOCK OFCI register. Kaya's real API is not public; this file stands in for it. Synthetic data only.",
+  "items": [
+    {
+      "id": "EQ-CH2",
+      "tag": "CH-2",
+      "label_code": "KYE1:CH2EQP",
+      "description": "Centrifugal chiller CH-2",
+      "po_number": "PO-1042",
+      "po_line": 1,
+      "delivery_id": "DEL-2190",
+      "manufacturer": "Trane (sample)",
+      "expected_model": "CVHF-0500",
+      "expected_serial": "CH2-SN-77801",
+      "install_room_id": "L4-PR-01",
+      "received_serial": null,
+      "received_model": null,
+      "verified_at": "2026-12-03T20:52:14+05:30",
+      "status": "wrong_room",
+      "installed_room_id": "L3-PR-01"
+    },
+    {
+      "id": "EQ-SWGRA",
+      "tag": "SWGR-A",
+      "label_code": "KYE1:SWGRA1",
+      "description": "480V switchgear lineup SWGR-A",
+      "po_number": "PO-1100",
+      "po_line": 1,
+      "delivery_id": "DEL-2230",
+      "manufacturer": "Northwind Electrical (sample)",
+      "expected_model": "SWGR-480-A",
+      "expected_serial": "SWGA-SN-10442",
+      "install_room_id": "L1-ELEC-01",
+      "received_serial": null,
+      "received_model": null,
+      "verified_at": null
+    }
+  ]
+}
