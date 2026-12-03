@@ -1,0 +1,257 @@
+{
+  "transport": "http",
+  "tools": [
+    "confirm_vehicle_match",
+    "delivery_status",
+    "evidence_pack",
+    "expected_arrivals",
+    "find_material",
+    "list_open_alerts",
+    "locate",
+    "post_supervisor_alert",
+    "report_damage",
+    "vehicle_status",
+    "verify_equipment",
+    "where_does_this_go"
+  ],
+  "all_valid": true,
+  "results": [
+    {
+      "tool": "expected_arrivals",
+      "args": {},
+      "valid": true,
+      "status": "ok",
+      "needs_human": false,
+      "sources": 3,
+      "tool_ms": 1.03,
+      "roundtrip_ms": 8.1,
+      "cost_usd": 0.0
+    },
+    {
+      "tool": "expected_arrivals",
+      "args": {
+        "gate_id": "GATE-1"
+      },
+      "valid": true,
+      "status": "ok",
+      "needs_human": false,
+      "sources": 1,
+      "tool_ms": 0.61,
+      "roundtrip_ms": 8.1,
+      "cost_usd": 0.0
+    },
+    {
+      "tool": "vehicle_status",
+      "args": {
+        "delivery_id_or_plate": "DEL-2211"
+      },
+      "valid": true,
+      "status": "ok",
+      "needs_human": false,
+      "sources": 1,
+      "tool_ms": 1.2,
+      "roundtrip_ms": 8.0,
+      "cost_usd": 0.0
+    },
+    {
+      "tool": "vehicle_status",
+      "args": {
+        "delivery_id_or_plate": "KY01AB1234"
+      },
+      "valid": true,
+      "status": "ok",
+      "needs_human": false,
+      "sources": 1,
+      "tool_ms": 0.84,
+      "roundtrip_ms": 6.5,
+      "cost_usd": 0.0
+    },
+    {
+      "tool": "confirm_vehicle_match",
+      "args": {
+        "read_id": 999999,
+        "delivery_id": "DEL-2211"
+      },
+      "valid": true,
+      "status": "needs_human",
+      "needs_human": true,
+      "sources": 1,
+      "tool_ms": 0.0,
+      "roundtrip_ms": 4.7,
+      "cost_usd": 0.0
+    },
+    {
+      "tool": "find_material",
+      "args": {
+        "query": "BV2401"
+      },
+      "valid": true,
+      "status": "needs_human",
+      "needs_human": true,
+      "sources": 3,
+      "tool_ms": 5.01,
+      "roundtrip_ms": 14.5,
+      "cost_usd": 0.0
+    },
+    {
+      "tool": "find_material",
+      "args": {
+        "query": "AHU-3 dampers"
+      },
+      "valid": true,
+      "status": "needs_human",
+      "needs_human": true,
+      "sources": 6,
+      "tool_ms": 3.11,
+      "roundtrip_ms": 15.2,
+      "cost_usd": 0.0
+    },
+    {
+      "tool": "find_material",
+      "args": {
+        "query": "purple elephant gearbox"
+      },
+      "valid": true,
+      "status": "unmatched",
+      "needs_human": true,
+      "sources": 0,
+      "tool_ms": 2.2,
+      "roundtrip_ms": 9.1,
+      "cost_usd": 0.0
+    },
+    {
+      "tool": "where_does_this_go",
+      "args": {
+        "carton_code": "KYC1:BV2401"
+      },
+      "valid": true,
+      "status": "ok",
+      "needs_human": false,
+      "sources": 3,
+      "tool_ms": 2.8,
+      "roundtrip_ms": 9.1,
+      "cost_usd": 0.0
+    },
+    {
+      "tool": "locate",
+      "args": {
+        "carton_code": "DM0401"
+      },
+      "valid": true,
+      "status": "ok",
+      "needs_human": false,
+      "sources": 4,
+      "tool_ms": 5.3,
+      "roundtrip_ms": 13.3,
+      "cost_usd": 0.0
+    },
+    {
+      "tool": "delivery_status",
+      "args": {
+        "delivery_id": "DEL-2211"
+      },
+      "valid": true,
+      "status": "ok",
+      "needs_human": false,
+      "sources": 5,
+      "tool_ms": 4.11,
+      "roundtrip_ms": 12.1,
+      "cost_usd": 0.0
+    },
+    {
+      "tool": "report_damage",
+      "args": {
+        "carton_code": "BF1201",
+        "note": "corner crushed"
+      },
+      "valid": true,
+      "status": "needs_human",
+      "needs_human": true,
+      "sources": 3,
+      "tool_ms": 0.0,
+      "roundtrip_ms": 7.0,
+      "cost_usd": 0.0
+    },
+    {
+      "tool": "verify_equipment",
+      "args": {
+        "serial_or_tag": "CH-2"
+      },
+      "valid": true,
+      "status": "ok",
+      "needs_human": false,
+      "sources": 2,
+      "tool_ms": 0.0,
+      "roundtrip_ms": 15.0,
+      "cost_usd": 0.0
+    },
+    {
+      "tool": "verify_equipment",
+      "args": {
+        "serial_or_tag": "CH-2",
+        "serial": "CH2-SN-77801"
+      },
+      "valid": true,
+      "status": "ok",
+      "needs_human": false,
+      "sources": 2,
+      "tool_ms": 2.61,
+      "roundtrip_ms": 87.1,
+      "cost_usd": 0.0
+    },
+    {
+      "tool": "verify_equipment",
+      "args": {
+        "serial_or_tag": "CH-2",
+        "serial": "CH2-SN-77810"
+      },
+      "valid": true,
+      "status": "ok",
+      "needs_human": false,
+      "sources": 2,
+      "tool_ms": 1.84,
+      "roundtrip_ms": 14.4,
+      "cost_usd": 0.0
+    },
+    {
+      "tool": "list_open_alerts",
+      "args": {},
+      "valid": true,
+      "status": "ok",
+      "needs_human": false,
+      "sources": 3,
+      "tool_ms": 2.36,
+      "roundtrip_ms": 10.6,
+      "cost_usd": 0.0
+    },
+    {
+      "tool": "post_supervisor_alert",
+      "args": {
+        "role_id": "SUP-L2",
+        "zone_id": "Z-L2",
+        "type": "blocked_aisle",
+        "note": "pallet in aisle 2"
+      },
+      "valid": true,
+      "status": "needs_human",
+      "needs_human": true,
+      "sources": 1,
+      "tool_ms": 0.0,
+      "roundtrip_ms": 8.6,
+      "cost_usd": 0.0
+    },
+    {
+      "tool": "evidence_pack",
+      "args": {
+        "delivery_id": "DEL-2211"
+      },
+      "valid": true,
+      "status": "ok",
+      "needs_human": false,
+      "sources": 2,
+      "tool_ms": 0.0,
+      "roundtrip_ms": 12.6,
+      "cost_usd": 0.0
+    }
+  ]
+}
