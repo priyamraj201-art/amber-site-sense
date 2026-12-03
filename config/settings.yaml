@@ -1,0 +1,46 @@
+# Amber Site Sense settings. Demo values are used by default; prod values are in comments.
+site_name: "Harbor Point Medical Office (sample)"
+tz_offset: "+05:30"
+
+thresholds:
+  auto_confirm: 0.90
+  ask_human: 0.60
+
+detector: yoloworld        # existing | yoloworld | none
+detector_imgsz: 640
+detector_conf: 0.25
+fps_process: 5             # frames per second processed per camera
+
+vehicles:
+  window_minutes: 120      # bookings considered within +/- this of now
+  early_minutes: 10        # prod 30
+  grace_minutes: 1         # prod 30
+  min_uptime: 0.5          # gate camera uptime needed to say "not arrived"
+  vote_window_s: 5
+  unmatched_ttl_hours: 24
+
+cartons:
+  rest_seconds: 3          # prod 120
+  rest_move_frac: 0.04
+  bind_reads: 2
+  bind_ttl_s: 10
+  not_arrived_minutes: 2   # prod 240
+  sighting_every_s: 10
+  wrong_floor_unknown_gap_s: 30
+  unidentified_tries: 6
+  count_checks: 2
+
+alerts:
+  escalate_after_min: 1    # prod 10
+  merge_window_s: 60
+
+find:
+  match: 0.75
+  did_you_mean: 0.60
+
+location:
+  half_life_minutes: 240
+
+lights:
+  wrong_shelf_seconds: 20
+  locate_seconds: 30

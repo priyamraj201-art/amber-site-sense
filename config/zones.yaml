@@ -1,0 +1,26 @@
+# Zone routing. Roles are synthetic (no real people).
+zones:
+  Z-GATE: {name: "Gates / laydown", kind: gate, level: 0, display_name: "Gates"}
+  Z-L1:   {name: "Level 1", kind: floor, level: 1, display_name: "Level 1"}
+  Z-L2:   {name: "Level 2 / Floor 2 Store", kind: storage, level: 2, display_name: "Level 2"}
+  Z-L3:   {name: "Level 3 / Floor 3 Store", kind: storage, level: 3, display_name: "Level 3"}
+  Z-L4:   {name: "Level 4", kind: floor, level: 4, display_name: "Level 4"}
+
+level_zone: {0: Z-GATE, 1: Z-L1, 2: Z-L2, 3: Z-L3, 4: Z-L4}
+gate_zone: {GATE-1: Z-GATE, GATE-2: Z-GATE}
+
+supervisors:
+  - {id: SUP-GATE,   zones: [Z-GATE], backup: SUP-GATE-B, on_shift: true,  device_id: DEV-0101, level: supervisor}
+  - {id: SUP-GATE-B, zones: [Z-GATE], backup: LEAD-LOG,   on_shift: true,  device_id: DEV-0102, level: supervisor}
+  - {id: SUP-L1,     zones: [Z-L1],   backup: LEAD-LOG,   on_shift: true,  device_id: DEV-0110, level: supervisor}
+  - {id: SUP-L2,     zones: [Z-L2],   backup: LEAD-LOG,   on_shift: true,  device_id: DEV-0120, level: supervisor}
+  - {id: SUP-L3,     zones: [Z-L3],   backup: LEAD-LOG,   on_shift: true,  device_id: DEV-0130, level: supervisor}
+  - {id: SUP-L4,     zones: [Z-L4],   backup: LEAD-LOG,   on_shift: true,  device_id: DEV-0140, level: supervisor}
+  - {id: RCV-01,     zones: [Z-GATE], backup: LEAD-LOG,   on_shift: true,  device_id: DEV-0150, level: supervisor}
+  - {id: LEAD-LOG,   zones: [],       backup: PM-01,      on_shift: true,  device_id: DEV-0190, level: lead}
+  - {id: PM-01,      zones: [],       backup: null,       on_shift: true,  device_id: DEV-0199, level: pm}
+
+receiver_role: RCV-01
+lead_role: LEAD-LOG
+pm_role: PM-01
+escalation_chain: [LEAD-LOG, PM-01]
