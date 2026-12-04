@@ -165,6 +165,22 @@ def cams() -> dict:
     return {"cameras": MANAGER.info()}
 
 
+@router.get("/cameras/sources")
+def cam_sources() -> dict:
+    return {"sources": MANAGER.available_sources()}
+
+
+@router.post("/cameras/{cam_id}/source")
+def cam_set_source(cam_id: str, body: dict) -> dict:
+    src = str(body.get("source") or "").strip()
+    if not src:
+        raise HTTPException(400, "source is required")
+    cam = MANAGER.set_source(cam_id, src, script=body.get("script"), autoplay=bool(body.get("autoplay", True)))
+    if not cam:
+        raise HTTPException(404, f"unknown camera: {cam_id}")
+    return {"ok": True, "camera": cam}
+
+
 @router.post("/cameras/{cam_id}/play")
 def cam_play(cam_id: str) -> dict:
     return {"ok": MANAGER.play(cam_id)}

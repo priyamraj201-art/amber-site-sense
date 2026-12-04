@@ -142,6 +142,7 @@ class CameraWorker(threading.Thread):
 class CameraManager:
     def __init__(self) -> None:
         self.workers: dict[str, CameraWorker] = {}
+        self.configs: dict[str, dict[str, Any]] = {}
 
     def start(self, autoplay: bool = False) -> None:
         from app.db import session
@@ -150,15 +151,54 @@ class CameraManager:
         with session() as s:
             enabled = {c.id: c.enabled for c in s.exec(__import__("sqlmodel").select(Camera)).all()}
         for cam in cameras_cfg():
+            self.configs[cam["id"]] = dict(cam)
             if not enabled.get(cam["id"], cam.get("enabled", True)):
                 continue
-            w = CameraWorker(cam, autoplay)
+            w = CameraWorker(self.configs[cam["id"]], autoplay)
             self.workers[cam["id"]] = w
             w.start()
 
     def stop(self) -> None:
         for w in self.workers.values():
             w.stop_ev.set()
+
+    def available_sources(self) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = [
+            {"label": f"Webcam {i}", "source": str(i), "script": None, "kind": "webcam"}
+            for i in range(3)
+        ]
+        vdir = ROOT / "videos"
+        if vdir.is_dir():
+            for mp4 in sorted(vdir.glob("*.mp4")):
+                rel = f"videos/{mp4.name}"
+                sc = mp4.with_suffix(".script.json")
+                out.append({
+                    "label": mp4.name,
+                    "source": rel,
+                    "script": f"videos/{sc.name}" if sc.exists() else None,
+                    "kind": "video",
+                })
+        return out
+
+    def set_source(self, cam_id: str, source: str, script: str | None = None, autoplay: bool = True) -> dict[str, Any] | None:
+        base = self.configs.get(cam_id) or next((dict(c) for c in cameras_cfg() if c["id"] == cam_id), None)
+        if not base:
+            return None
+        old = self.workers.pop(cam_id, None)
+        if old:
+            old.stop_ev.set()
+            old.play_ev.clear()
+            old.join(timeout=2.5)
+        cfg = {**base, "source": source}
+        if script:
+            cfg["script"] = script
+        else:
+            cfg.pop("script", None)
+        self.configs[cam_id] = cfg
+        w = CameraWorker(cfg, autoplay=autoplay)
+        self.workers[cam_id] = w
+        w.start()
+        return self._info_one(cfg, w)
 
     def play(self, cam_id: str) -> bool:
         w = self.workers.get(cam_id)
@@ -176,14 +216,19 @@ class CameraManager:
         w.play_ev.clear()
         return True
 
+    def _info_one(self, cam: dict[str, Any], w: CameraWorker | None) -> dict[str, Any]:
+        return {"id": cam["id"], "name": cam["name"], "kind": cam["kind"], "level": cam.get("level"),
+                "enabled": w is not None, "status": w.status if w else "disabled",
+                "fps": w.fps if w else 0, "latency_ms": round(w.latency_ms, 1) if w else None,
+                "position_s": round(w.position_s, 1) if w else None, "source": cam.get("source"),
+                "script": cam.get("script")}
+
     def info(self) -> list[dict[str, Any]]:
         out = []
         for cam in cameras_cfg():
+            cfg = self.configs.get(cam["id"], cam)
             w = self.workers.get(cam["id"])
-            out.append({"id": cam["id"], "name": cam["name"], "kind": cam["kind"], "level": cam.get("level"),
-                        "enabled": w is not None, "status": w.status if w else "disabled",
-                        "fps": w.fps if w else 0, "latency_ms": round(w.latency_ms, 1) if w else None,
-                        "position_s": round(w.position_s, 1) if w else None, "source": cam.get("source")})
+            out.append(self._info_one(cfg, w))
         return out
 
 

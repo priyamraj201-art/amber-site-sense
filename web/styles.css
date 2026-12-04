@@ -391,7 +391,8 @@ table.kv td { padding: 4px 0; border-top: 0; font-size: 12px; word-break: break-
 .as-role { display: flex; gap: 6px; align-items: center; color: inherit; margin-top: 6px; }
 .as-role select { width: auto; padding: 4px 8px; font-size: 12px; }
 .tile.big { grid-column: 1 / -1; }
-.tile h3 .tile-big { margin-left: auto; width: 28px; height: 28px; font-size: 14px; }
+.tile h3 .cam-src { margin-left: auto; max-width: 155px; padding: 3px 6px; font: 500 11px/16px var(--font-body); border-radius: var(--r-sm); border: 1px solid var(--outline); background: var(--surface); color: var(--ink); }
+.tile h3 .tile-big { width: 28px; height: 28px; font-size: 14px; }
 .card.alert.sel { box-shadow: 0 0 0 3px var(--primary-2); }
 .card.alert { cursor: default; }
 .drawer.clip-only #dr-evidence, .drawer.clip-only #dr-report, .drawer.clip-only #dr-journey, .drawer.clip-only #dr-details,

@@ -85,16 +85,42 @@ function badges(n) {
 }
 async function refreshBadges() { try { const { alerts } = await api("/api/alerts"); badges(alerts.filter((a) => !a.digest).length); } catch (e) { /* offline */ } }
 
+let camSources = null;
+
 async function liveTab() {
   overview().catch(console.error);
-  const { cameras } = await api("/api/cameras");
+  const [{ cameras }, srcRes] = await Promise.all([
+    api("/api/cameras"),
+    camSources ? Promise.resolve({ sources: camSources }) : api("/api/cameras/sources").catch(() => ({ sources: [] })),
+  ]);
+  camSources = srcRes.sources || [];
   const box = $("#tiles");
   for (const c of cameras) {
     let t = $(`#tile-${c.id}`);
     if (!t) {
       t = document.createElement("div"); t.className = "card tile"; t.id = `tile-${c.id}`;
-      t.innerHTML = `<h3>${esc(c.display_name || c.name)} <span class="muted">${c.level ? "Level " + c.level : "Ground"}</span><button class="icon-btn tile-big" aria-label="Enlarge camera" title="Enlarge">⤢</button></h3>
+      t.innerHTML = `<h3>${esc(c.display_name || c.name)} <span class="muted">${c.level ? "Level " + c.level : "Ground"}</span>
+        <select class="cam-src" aria-label="Camera stream" title="Change camera stream"></select>
+        <button class="icon-btn tile-big" aria-label="Enlarge camera" title="Enlarge">⤢</button></h3>
         <img alt="${esc(c.name)} preview"><div class="bar"><span><span class="live-dot"></span><span class="st"></span></span><span class="row" style="gap:6px"><button class="play primary">▶ Play / replay</button><button class="pause" aria-label="Pause">❚❚</button></span></div>`;
+      const sel = $(".cam-src", t);
+      sel.onchange = async () => {
+        let val = sel.value;
+        let script = sel.selectedOptions[0]?.dataset.script || null;
+        if (val === "__custom__") {
+          const entered = prompt("Enter stream URL (rtsp://...), video path (videos/...), or webcam index (0, 1, 2):", c.source || "");
+          if (!entered || !entered.trim()) { sel.value = c.source || ""; return; }
+          val = entered.trim();
+          script = null;
+        }
+        sel.disabled = true;
+        try {
+          await api(`/api/cameras/${c.id}/source`, { json: { source: val, script, autoplay: true } });
+        } finally {
+          sel.disabled = false;
+        }
+        liveTab();
+      };
       $(".play", t).onclick = async (ev) => {
         ev.target.disabled = true;
         try { await api(`/api/cameras/${c.id}/play`, { method: "POST" }); } finally { ev.target.disabled = false; }
@@ -108,6 +134,16 @@ async function liveTab() {
       box.appendChild(t);
       pollFrame($("img", t), c.id);
     }
+    const sel = $(".cam-src", t);
+    if (!sel.options.length && camSources.length) {
+      const opts = camSources.map((s) => `<option value="${esc(s.source)}" data-script="${esc(s.script || "")}">${esc(s.label)}</option>`).join("");
+      sel.innerHTML = `${opts}<option value="__custom__">Custom URL / path…</option>`;
+    }
+    if (c.source && ![...sel.options].some((o) => o.value === c.source)) {
+      const o = document.createElement("option"); o.value = c.source; o.textContent = c.source;
+      sel.insertBefore(o, sel.lastElementChild);
+    }
+    if (c.source && document.activeElement !== sel) sel.value = c.source;
     $(".st", t).textContent = `${c.status} · ${c.fps} fps${c.position_s != null ? " · " + c.position_s + " s" : ""}`;
     camStatus[c.id] = c.status;
     t.classList.toggle("big", selectedCamera === c.id);
