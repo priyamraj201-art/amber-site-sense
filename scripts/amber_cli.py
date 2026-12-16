@@ -499,5 +499,13 @@ def run(argv: list[str] | None = None, client: Any = None, out: Callable[[str], 
     return 0 if e.get("status") in ("ok", "needs_human") else 1
 
 
+def _utf8_console() -> None:
+    """Windows consoles default to a legacy code page (cp1252), which cannot print the agent emoji: print UTF-8."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and (stream.encoding or "").lower().replace("-", "") != "utf8":
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
+
 if __name__ == "__main__":
+    _utf8_console()
     sys.exit(run())
