@@ -1,3 +1,6 @@
 #!/bin/sh
 # Amber from the terminal: ./amber --help (see scripts/amber_cli.py)
-cd "$(dirname "$0")" && exec .venv/bin/python scripts/amber_cli.py "$@"
+cd "$(dirname "$0")" || exit 1
+py=.venv/bin/python
+[ -x "$py" ] || py=.venv/Scripts/python.exe   # Windows venv (Git Bash)
+exec "$py" scripts/amber_cli.py "$@"
