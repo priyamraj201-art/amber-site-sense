@@ -148,7 +148,8 @@ sequenceDiagram
 | **Hoist landing L1** (`08_tapo_hoist_live.mp4`) | Press Play | Follows `DR5131` between QR reads → *wrong floor* (belongs on the ground floor) |
 | **Floor 2 Store aisle** (`06_aisle_l2_rack_real.mp4`; `06_forklift_aisle_real.mp4` in the source list) | Press Play | `DM0401` is put on `L2-B3` → *wrong shelf*, belongs on `L2-B2` (red, blinks shelf lights). The forklift clip also shows four boxes stored correctly |
 | **3D site → 📷 Cameras** | Click a camera, press Play | Flies to the camera; boxes move in 3D as it reads them |
-| **Phone as CCTV** (`/m#share`) | Point at a printed box code above a shelf marker | The same real detection, live |
+| **Live camera on a CCTV tile** | In the tile's source list choose **Webcam 0**, or **Custom URL** with a phone camera app's address (*IP Webcam* for Android: `http://<phone-ip>:8080/video`), then move a labelled box between two shelf markers | The same detection on live video: wrong shelf in a few seconds, cleared when the box is moved |
+| **Shared Perception** (`/m#share`) | Take a photo of a box above a shelf marker in *Aisle* mode | The same detection on one photo, for places without a camera |
 
 ---
 
