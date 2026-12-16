@@ -19,6 +19,43 @@ from app.vision.pipeline import CameraPipeline
 log = logging.getLogger("worker")
 
 
+class NewestFrame:
+    """Reads a live camera as fast as it sends and keeps only the newest picture. Reading at our own slower pace would
+    queue the rest, and the tile would show what happened many seconds ago."""
+
+    def __init__(self, cap: cv2.VideoCapture) -> None:
+        self.cap = cap
+        self.frame: np.ndarray | None = None
+        self.ended = False
+        self.stopping = False
+        self.ready = threading.Condition()
+        self.thread = threading.Thread(target=self._loop, daemon=True, name="newest-frame")
+        self.thread.start()
+
+    def _loop(self) -> None:
+        while not self.stopping:
+            ok, frame = self.cap.read()
+            with self.ready:
+                if ok:
+                    self.frame = frame
+                else:
+                    self.ended = True
+                self.ready.notify_all()
+            if not ok:
+                return
+
+    def read(self, timeout: float = 5.0) -> tuple[bool, np.ndarray | None]:
+        """The newest picture not handed out yet; waits for one. False when the camera stopped sending."""
+        with self.ready:
+            self.ready.wait_for(lambda: self.frame is not None or self.ended, timeout)
+            frame, self.frame = self.frame, None
+        return frame is not None, frame
+
+    def close(self) -> None:
+        self.stopping = True
+        self.thread.join(6)
+
+
 class CameraWorker(threading.Thread):
     def __init__(self, cam: dict[str, Any], autoplay: bool) -> None:
         super().__init__(daemon=True, name=f"cam-{cam['id']}")
@@ -67,7 +104,10 @@ class CameraWorker(threading.Thread):
             self.restart.clear()
 
     def _run_once(self, src: Any, live: bool) -> None:
-        cap = cv2.VideoCapture(src)
+        if live and isinstance(src, str):  # a phone or network camera that went away: notice within seconds, not 30
+            cap = cv2.VideoCapture(src, cv2.CAP_FFMPEG, [cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, 5000, cv2.CAP_PROP_READ_TIMEOUT_MSEC, 5000])
+        else:
+            cap = cv2.VideoCapture(src)
         if not cap.isOpened():
             self.status = "no signal"
             self.jpeg = self._encode(annotate.no_signal(name=self.cam["name"]))
@@ -82,6 +122,7 @@ class CameraWorker(threading.Thread):
             anpr.warmup()  # before the clock starts, or the first truck is gone by the time it is ready
             self.pipeline.models = ["wechat_qrcode", "aruco", *(anpr.models() or ["anpr-off"])]
         period = 1.0 / float(S("fps_process", 5))
+        newest = NewestFrame(cap) if live else None
         t_start = time.monotonic()
         next_t = t_start
         self.status = "live"
@@ -96,17 +137,10 @@ class CameraWorker(threading.Thread):
                 if target > cur + 1:
                     for _ in range(min(target - cur - 1, int(src_fps))):
                         cap.grab()
-            ok, frame = cap.read()
+            ok, frame = newest.read() if newest else cap.read()
             if not ok:
                 ended = not live
                 break
-            if live:  # drain the buffer: keep only the newest frame
-                for _ in range(3):
-                    if not cap.grab():
-                        break
-                ok2, f2 = cap.retrieve()
-                if ok2:
-                    frame = f2
             t = cap.get(cv2.CAP_PROP_POS_MSEC) / 1000 if not live else now - t_start
             self.position_s = t
             if now - last_uptime >= 20:
@@ -135,6 +169,8 @@ class CameraWorker(threading.Thread):
                     self.pipeline.finish_count()
             except Exception:  # noqa: BLE001
                 log.exception("flush failed")
+        if newest:
+            newest.close()
         cap.release()
 
 
