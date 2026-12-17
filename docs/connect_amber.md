@@ -26,7 +26,7 @@ Amber Site Sense is an **MCP server** named `amber-site-sense`. Kaya's agent Amb
    }
    ```
    Send the token separately from the URL, through a secret manager or other private channel, never in chat or email.
-4. **Check it from outside:** `AMBER_MCP_TOKEN=<token> python scripts/mcp_smoke.py --http https://<your-host>/mcp/` should report `12 tools … ALL VALID`.
+4. **Check it from outside:** `AMBER_MCP_TOKEN=<token> python scripts/mcp_smoke.py --http https://<your-host>/mcp/` should report `24 tools … ALL VALID`.
 
 The server sends Amber **instructions** on connect: how to read the envelope, never to guess, and to confirm before writing. Each tool also carries **safety hints**:
 
@@ -37,6 +37,8 @@ The server sends Amber **instructions** on connect: how to read the envelope, ne
 | evidence_pack | side effect | Writes a ZIP/PDF bundle |
 | verify_equipment | side effect | With a serial: writes it back to the OFCI register, may raise a mismatch alert |
 | confirm_vehicle_match, report_damage, post_supervisor_alert | **write** | First call returns a preview; nothing changes until a second call with `confirm=true` |
+
+These are the main ones. All 24 tools, with their hints, appear in the MCP tool list.
 
 ## 2. Claude Code (this repository)
 

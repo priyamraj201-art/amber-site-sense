@@ -116,7 +116,7 @@ Amber ── tool call ──▶ Coordinator (plans: items, time window, cameras
 - **Grounding.** Positions and counts come only from what the agents' tools returned, never from their prose. An
   agent that answers without calling a tool is replaced by the code worker. The coordinator's text is accepted only
   if every box code and shelf it names is in the evidence; otherwise the checked answer is used.
-- **Looking at footage is done by vision code** (QR decode, scripted replay), called as a tool by the agent.
+- **Looking at footage is done by vision code** (QR codes, shelf markers and printed shelf names read from the frames), called as a tool by the agent.
 - **No key, network error or timeout:** the same checks run as code workers, labelled `⚙ code worker` in Steps, so
   the demo never stops. `AMBER_PACK_AGENTS=off` forces code workers. Models: `AMBER_AGENT_MODEL` and
   `AMBER_COORDINATOR_MODEL` (default `GEMINI_MODEL`).
@@ -128,7 +128,7 @@ Amber ── tool call ──▶ Coordinator (plans: items, time window, cameras
 
 | Mode | What workers scan |
 |---|---|
-| **Demo (v1)** | The demo clips. For scripted cameras, the worker reads the clip's `script.json` carton events. Otherwise it runs real vision on the clip. |
+| **Demo (v1)** | The sample clips. The worker runs real vision on the clip's frames. |
 | **Live site (later)** | A rolling recording of each camera (for example the last 24 h). **This does not exist yet** and needs a privacy decision (see §11). |
 
 ## 7. Integration with Amber
@@ -150,7 +150,7 @@ Amber ── tool call ──▶ Coordinator (plans: items, time window, cameras
 3. **No guessing:** ambiguous items return `choices`; gaps are reported as gaps, not filled in.
 4. **Box-only vision:** workers decode labels; no person class, no face crops, and crops follow the existing 60% frame limit.
 5. **Limits per call:** maximum cameras (default 4, cap 8), maximum time window (default 8 h, cap 24 h), total time budget (default 20 s). Over the limit returns a partial result that says what was skipped.
-6. **Labels on every answer:** demo-replay sightings are labelled *demo replay*, as `find_item` does today.
+6. **Labels on every answer:** sightings found in a sample clip are labelled *recorded video*.
 
 ## 9. Acceptance criteria (v1, demo data)
 
@@ -190,7 +190,7 @@ Amber ── tool call ──▶ Coordinator (plans: items, time window, cameras
 | Same-looking boxes confused across cameras | Only count a sighting when the **label is decoded**; never match on appearance |
 | Long footage windows are slow | Per-worker time budget, window cap, parallel workers |
 | Privacy (footage shows workers) | Box-only decoding, no person class, recording policy decided before any live rollout |
-| Demo results mistaken for live evidence | *demo replay* labels on every step |
+| Demo results mistaken for live evidence | *recorded video* labels on every step |
 
 ## 13. Milestones
 

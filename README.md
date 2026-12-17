@@ -1,29 +1,201 @@
-# Amber Site Sense — Track 02: Contextual Intelligence
+# Amber Site Sense
 
-> **What would Amber know if it could see the site the way the people on it do?**
+**Amber knows where every box, truck and machine on a building site is, notices when one is in the wrong place, and tells the right supervisor with proof.**
 
-Amber already knows every purchase order, delivery booking, schedule, and equipment register on a project—but it cannot see the job site. Meanwhile, crews on site can see what is in front of them, yet rarely have time to cross-check half a dozen systems before making a call.
+*Amber Hackathon · Track 02, contextual intelligence · Team Kleos: Priyam Raj, Konda Abhishekh, Shivam Rawat, Yashwanth*
 
-**Amber Site Sense** joins what the site shows (phone cameras, site CCTV/webcams, and ESP32 shelf lights) with what project systems know, turning hundreds of daily memory-based checks into instant, source-backed answers and actions.
+![The dashboard: gates, alerts, cameras, deliveries, and the Amber chat on the right](docs/img/dashboard.jpg)
+
+## What it catches
+
+Press Play on a camera and these come from the picture itself.
+
+| What went wrong | What Amber reports | Seen by |
+|---|---|---|
+| **Wrong shelf** | Damper kit `DM0401` is on `L2-B3`. Its delivery challan says `L2-B2`. | Floor 2 store camera |
+| **Wrong floor** | Ball valves `BV2401` are at the Level 3 hoist. They belong on Level 2. | Hoist camera |
+| **Wrong room** | Chiller `CH-2` is in the Level 3 plant room. It goes in Level 4. Stop the install. | Plant room camera |
+| **Wrong gate** | Truck `KY02CD5678` is at Gate 1. It is booked for Gate 2. | Gate camera |
+| **Short delivery** | `DEL-2211` should have 6 boxes. 5 were counted. `DM0402` is missing. | Receiver camera |
+
+## The detection is real
+
+![The store camera reads DM0401, sees it stop on the wrong shelf and turns the box red](docs/img/detection.gif)
+
+This is the store camera in the running app, not an edited video. The worker puts the box down, Amber reads its QR code and the shelf beside it, checks the record, and the box turns red.
+
+- **The videos are samples. The results are not.** No list says what a camera should find. Codes, shelf names and number plates are read from the pixels every time.
+- **Use your own video.** In a camera tile's source list, choose a webcam, any clip, an RTSP camera or a phone camera app. The same code runs on all of them.
+- **It can say "I don't know".** An unclear read goes to a person instead of becoming a guess.
+
+## The problem
+
+A box is missing on site. Someone calls the gate, the store and the hoist, then walks three floors. The answer was on a camera, on a paper challan and in somebody's memory, but never in one place.
+
+Amber joins them: **what the camera saw + what the records say = what is wrong, where, and who should fix it.**
 
 ---
 
-## How It Solves Track 02
+## Features
 
-| Track 02 Principle | How Amber Site Sense Implements It |
+### 1. CCTV that understands
+
+| Level 3 hoist: wrong floor | Level 3 plant room: wrong room |
 |---|---|
-| **Is this the right thing, in the right place?** | Matches live nameplate photos, room ArUco markers, and carton QR codes against the OFCI register, PO lines, and floor/shelf assignments—stopping a chiller from being installed in the wrong plant room or a valve from resting on the wrong shelf. |
-| **Where is it, and what is around it?** | Plots verified shelf positions and last-seen gate/hoist sightings on a unified **2D site map** and **3D BIM view**, with walking routes and one-tap **ESP32 shelf-light blinking**. |
-| **What should happen next?** | Converts detections into immediate, role-routed actions: *Redirect driver*, *Hold receipt*, *Blink target shelf*, *Export evidence pack*, or *Notify supervisor* (with two-step confirmation for writes). |
-| **Show where every answer came from** | Every response is a structured JSON envelope carrying `sources` (PO line, booking ID, OFCI row, drawing/map anchor, or camera frame + timestamp offset). An `ok` answer with no sources is rejected by schema. |
-| **Flag rather than guess** | Unrecognized plates, unlabelled boxes, or mismatched serials return `unmatched` or `needs_human` and route to a supervisor. |
-| **No tracking or recording of real people** | No person class exists in any detector. Only crops of plates, cartons, and labels are stored; roles and driver IDs are synthetic; unmatched plates are stored as 24-hour expiring HMAC hashes. |
+| ![BV2401 marked red at the Level 3 hoist](docs/img/hoist.jpg) | ![Chiller CH-2 tag read in the Level 3 plant room](docs/img/plant-room.jpg) |
+
+1. **Look.** Each camera checks 5 pictures a second.
+2. **Read.** It reads the box QR code and the nearest shelf marker or printed shelf name. Gate cameras read the number plate and the gate pass.
+3. **Be sure.** A code must be read twice. A box must stay still for 3 seconds before its shelf is judged, so a box being carried past does not raise a shelf alert.
+4. **Check.** The box is compared with the delivery records.
+5. **Tell.** If it is wrong, an alert goes to that level's supervisor, with a picture.
+
+### 2. 3D site: click any item
+
+![The 3D building with every item on its rack](docs/img/site-3d.jpg)
+
+Click an item to see **where it was last seen, when, by which camera, and where it should be**. Boxes move in 3D while a camera follows them. The **Cameras** button shows where every camera looks.
+
+![Clicking DM0401 shows last seen, should be, and both challans](docs/img/item-3d.jpg)
+
+**The challan is the proof.** Amber opens the box's own challan and the main delivery challan with the matching line marked, then shows each field as *Same* or *Different*.
+
+![Box challan and main challan side by side](docs/img/challan.jpg)
+
+### 3. Ask Amber, the chat on the right
+
+It is open beside every page. Type or speak a normal question.
+
+| Ask | You get |
+|---|---|
+| "Where is DM0401?" | Its last place, with **3D**, **Map** and **Challan** buttons |
+| "Show the challan for DM0401" | Both challans |
+| "Which alerts are open on level 2?" | The open alerts, counted by kind |
+| "Has DEL-2230 arrived?" | The gate and delivery status |
+| "Open cctv 2" | That camera |
+
+![Amber chat answering about alerts and a challan](docs/img/chat.jpg)
+
+Answers come from the site records, never from the AI's memory. Each shows its confidence, its steps and its sources. Without an AI key, the chat still works on built-in rules.
+
+### 4. Phone: "Where does this go?"
+
+A worker or supervisor opens `/m`, **picks the shelf they are standing at**, and points the camera at the box's QR code. A photo or video works too.
+
+| On the wrong shelf | On the right shelf |
+|---|---|
+| <img src="docs/img/phone-wrong.jpg" width="330" alt="Not accepted: wrong shelf, with where to move it"> | <img src="docs/img/phone-right.jpg" width="330" alt="Accepted: this is the right shelf"> |
+
+Nothing is saved until they press **Save location**. If that puts the box on its right shelf, the wrong-shelf alert closes by itself.
+
+### 5. Phone: Shared Perception
+
+For places with no CCTV, the phone becomes the camera. The worker does not pick a shelf: **one photo is enough for Amber to work out both the shelf and the box.**
+
+<img src="docs/img/phone-shared.jpg" width="330" alt="One photo: rack L2-B3 and box DM0401 found, and where it should be">
+
+- **Shelf:** from its marker, or from the printed name, such as `L2-B3`.
+- **Item:** from the box QR code. For a machine, from its nameplate.
+- **Result:** the item, where it is, where it should be, and the alert if it is wrong.
+
+It works on one photo at a time, with the same detection as the CCTV.
+
+### 6. Voice instructions that become notifications
+
+Hold the button and speak: *"Move box BV2401 to shelf L2-B2."*
+
+![The spoken instruction matched to a box, a shelf and a supervisor](docs/img/voice-preview.jpg)
+
+1. **Speech becomes text** in the browser.
+2. **The text is matched with the database.** Is there a box `BV2401`? Is there a shelf `L2-B2`? Who looks after that level?
+3. **You see it first.** What was heard, which box, which shelf, and who gets it. Nothing is sent until you press **Confirm**.
+4. **The supervisor is notified** at once, with a **Done, box moved** button.
+
+![The request is sent and the notification appears](docs/img/voice-sent.jpg)
+
+Any other message works too, such as *"Level 3 hoist is blocked, clear it before 4"*. It goes to the supervisor of the level you name.
+
+### 7. Alerts a supervisor can act on
+
+| All alerts | Supervisor's phone (`/s`) |
+|---|---|
+| ![Alerts with their buttons](docs/img/alerts.jpg) | <img src="docs/img/supervisor.jpg" width="330" alt="Level 2 supervisor inbox"> |
+
+| Button | What happens |
+|---|---|
+| **Acknowledge** | "I have seen it." The alert stops escalating. |
+| **Done, box moved** | Records the box on its new shelf and closes the request. |
+| **Resolve** | Closes it with a note. A misplaced box stays red until it is seen in the right place. |
+| **Confirm match / Reject** | For a truck whose plate was not clear enough to decide. |
+
+If nobody responds, the alert goes to the logistics lead (1 minute in the demo, 10 on a real site).
+
+### 8. AI agents working in parallel
+
+```text
+amber> investigate DM0401
+```
+
+![Five agents search at the same time, then a coordinator writes the answer](docs/img/agents-terminal.jpg)
+
+Amber starts **one agent for each camera, plus one for phone and map scans, all at the same time**. Each looks only at its own records and footage. Then a **coordinator** joins the findings into one timeline and one answer.
+
+| The run above | |
+|---|---|
+| Agents | 5 in parallel + 1 coordinator |
+| Found | `DM0401` on `L2-B3`, which is not its shelf. It belongs on `L2-B2`. |
+| Cost | 4,781 tokens, **$0.00237** |
+
+There are three jobs like this: **find a lost box**, **check the stock of all floors**, and **answer a delivery dispute**. The agents can only read. If the coordinator names a box or shelf that is not in the evidence, its text is thrown away and the checked answer is used.
+
+### Also inside
+
+Deliveries log with a timeline for each item · Evidence Pack (ZIP and PDF) for supplier disputes · receiving count and damage report on the phone · equipment nameplate check · 2D map · shelf lights that blink (ESP32, with a simulator).
 
 ---
 
-## Quick Start
+## How it fits together
 
-> **Requirements:** Python 3.11+ (tested on 3.11 & 3.12)
+```mermaid
+flowchart LR
+    A["CCTV, webcam, RTSP"] --> V["Vision<br/>QR, markers, shelf names, plates"]
+    P["Phone photo or scan"] --> V
+    V --> R["Rules + confidence"]
+    K["Records<br/>orders, deliveries, challans"] --> R
+    R --> D[("Site database")]
+    R --> N["Alerts to the right supervisor"]
+    S["Voice instruction"] --> D
+    S --> N
+    D --> T["29 Amber tools"]
+    T --> C["Amber chat"]
+    T --> M["3D site and map"]
+    T --> G["Parallel agents"]
+    T --> X["MCP: Claude, Kaya's Amber"]
+```
+
+## Why you can trust an answer
+
+| Confidence | What Amber does |
+|---|---|
+| **0.90 or more** | Acts by itself |
+| **0.60 to 0.90** | Asks a person to confirm |
+| **Below 0.60** | Says "unmatched" and does not guess |
+
+Confidence is calculated, not chosen by an AI. For a box: `reads × steady × clear × place`. One real run of the store camera gave `1.0 × 0.956 × 0.964 × 1.0 = 0.92`. The code is in [`confidence.py`](app/vision/confidence.py).
+
+For number plates: `ocr_mean × (1 − 0.25·distance) × min(1, frames/5) × margin × size`. A gate pass: `(1 − 0.4^reads) × agree`, at most 0.99.
+
+**Messages, move requests, damage reports and truck confirmations asked through Amber show a preview first.** They go ahead only after Confirm.
+
+**Privacy.** Amber does not detect or identify people. CCTV video is not stored. An unknown truck's plate is kept only as a hash, for 24 hours.
+
+---
+
+## Quick start
+
+Needs Python 3.11 or 3.12. No API key needed.
+
+**Windows**
 
 ```powershell
 python -m venv .venv
@@ -32,191 +204,120 @@ python -m venv .venv
 .\.venv\Scripts\python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-| Surface | URL | Purpose |
-|---|---|---|
-| **Dashboard** | `http://localhost:8000/` | Live camera tiles (with stream switcher), Deliveries log, Gates, Alerts, Cartons, Equipment, Goods, 2D Map, 3D Site (with a Cameras section), Shared Perception, Amber AI chat |
-| **Supervisor App** | `http://localhost:8000/s` | Role-filtered alert inbox, floor feed, SSE push notifications, voice alerts |
-| **Phone / Glasses** | `http://localhost:8000/m` | On-device QR decoding, *Where am I?* shelf check, photo/video upload, receiving count, damage reports, equipment verification, 2D and 3D find, Shared Perception (phone as a camera) |
-| **Demo QR codes** | `http://localhost:8000/web/demo-qr.html` | Printable box, equipment and shelf codes to try with a phone |
-| **MCP Endpoint** | `http://localhost:8000/mcp/` | Streamable HTTP MCP server (`python -m app.mcp_server` for stdio) |
+**macOS / Linux**
 
-### AI & MCP Compatibility (`.env`)
-
-Amber is **MCP-compatible with Amber AI** and any standard MCP host, exposing **21 MCP tools** (26 in-app) with `readOnlyHint` safety metadata and `AMBER_MCP_TOKEN` bearer authentication.
-
-- **Zero-key local mode (default):** Runs deterministic offline rules and local RapidOCR with no external API key required.
-- **Compatible LLM API key (optional):** Copy `.env.example` to `.env` and configure your compatible LLM provider API key and `AMBER_PROVIDER` to enable natural-language tool orchestration. Facts and sources always come strictly from tool envelopes—never from model guesses.
-- **Persistence & Autoplay:** Set `AMBER_KEEP_DB=1` to keep the SQLite database across restarts, or `AMBER_AUTOPLAY=1` to start camera feeds on boot.
-- **Phone camera over Wi-Fi:** Nothing to set up. Phone browsers allow the live camera only on HTTPS, so the app also opens `https://<laptop-ip>:8443` by itself with its own certificate. Scan the QR in **Shared Perception** with a phone on the same Wi-Fi, tap *Advanced → Proceed* the first time, then *Allow*. `AMBER_HTTPS_PORT` changes the port (`0` = off).
-
----
-
-## Workflows
-
-### 1. End-to-End Contextual Intelligence Pipeline
-
-```mermaid
-flowchart LR
-    A["Site Cameras / Webcam / RTSP<br/>(Gate, Hoist, Aisle, Room, POV)"] --> B["CameraWorker<br/>(Live Vision)"]
-    P["Phone / Glasses (/m)<br/>On-device QR + Nameplate + POV"] --> C["Rules & Confidence Engine<br/>(Vehicles, Cartons, Equipment)"]
-    B --> C
-    C --> D["SQLite (WAL) +<br/>Project Records (PO, Last Mile, OFCI)"]
-    C --> E["Alerts & Escalation<br/>(Zone Routing + SSE Push)"]
-    C --> F["Physical Shelf Lights<br/>(ESP32-C3 / Simulator)"]
-    B --> L["Live positions<br/>(boxes move in the 3D site)"]
-    D --> G["26 Amber Tools<br/>(Amber AI Chat + MCP Server)"]
-    E --> H["Dashboard (/) &<br/>Supervisor Inbox (/s)"]
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python scripts/setup.py
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-### 2. Gate Arrival & Short-Delivery Prevention
+| Open | For |
+|---|---|
+| `http://localhost:8000/` | Dashboard, 3D site, Amber chat |
+| `http://localhost:8000/s` | Supervisor |
+| `http://localhost:8000/m` | Phone |
+| `http://localhost:8000/web/demo-qr.html` | QR codes to print and try |
 
-```mermaid
-flowchart TD
-    V["Vehicle at Gate<br/>(ANPR Plate + Pass QR)"] --> M{"Match Against<br/>Scheduled Bookings"}
-    M -->|"Confidence >= 0.90<br/>Correct Gate"| OK["Mark Arrived +<br/>Update Last Mile"]
-    M -->|"Confidence >= 0.90<br/>Wrong Gate"| WG["Alert: Wrong Gate<br/>(Redirect Driver Action)"]
-    M -->|"0.60 <= Confidence < 0.90"| HC["Alert: Needs Human Confirm<br/>(Auto-resolves on clean read)"]
-    M -->|"Confidence < 0.60 / Unknown"| UN["Unmatched Vehicle<br/>(24h HMAC Hash Only)"]
-    OK --> POV["Phone POV / Receiving Check (/m)<br/>Compare Counted Cartons vs. PO"]
-    POV -->|"Missing Item"| SD["Flag Short Delivery +<br/>Export Evidence Pack (ZIP/PDF)"]
-```
+**On a phone:** use the same Wi-Fi and open `https://<laptop-ip>:8443/m`. The app starts this secure address itself, because phone browsers allow the camera only on HTTPS. The first time, tap *Advanced → Proceed*, then *Allow*.
 
-### 3. Hoist, Store Aisle & Put-Away Workflow
+**For AI agents and the AI chat:** copy `.env.example` to `.env` and set `GEMINI_API_KEY`. Without it, the same checks run as plain code and are labelled that way.
 
-```mermaid
-flowchart LR
-    H["Hoist Landings L1 / L3"] -->|"Wrong Floor Inbound"| WF["Alert: Wrong Floor<br/>(Notify Level Supervisors)"]
-    H -->|"Correct Floor / Outbound"| OK1["Log Sighting"]
-    A["Store Aisle Camera"] -->|"Carton on Wrong Shelf"| WS["Alert: Wrong Shelf +<br/>Blink Wrong & Target Lights"]
-    WS -->|"Moved to Correct Shelf"| AR["Auto-Resolve Alert +<br/>Turn Off Lights"]
-    A -->|"Unlabelled Box"| UO["Alert: Unidentified Object"]
-```
+### Try it in 3 minutes
 
-### 4. Amber AI & Two-Step Safe Write Flow
+| Do this | See this |
+|---|---|
+| Play **Floor 2 store aisle** | `DM0401` turns red: wrong shelf |
+| Play **Hoist landing L3** | `BV2401`: wrong floor. `CH0201`: right floor, no alert |
+| Play **L3 plant room** | `CH-2`: wrong room, critical |
+| Play **Gate 1**, then **Receiver** | One truck arrives, one is at the wrong gate, one delivery is short |
+| Ask Amber "Where is DM0401?" | Its place, 3D and challan |
+| **Recording** page: type "move box BV2401 to shelf L2-B2" | Preview, Confirm, notification |
+| Phone **Where does this go?** | Accepted or Not accepted |
 
-```mermaid
-sequenceDiagram
-    participant U as Site Staff (/, /s, /m) or MCP Client
-    participant C as Context Builder
-    participant A as Amber AI (LLM / Offline Rules)
-    participant T as 26 Grounded Tools
-    U->>C: Question + role + active screen state
-    C->>A: Context + recent conversation turns
-    A->>T: Execute read / UI tools (confirm=false)
-    T-->>A: Envelope (answer, confidence, sources, ui_action)
-    alt Read or Navigation Action
-        A-->>U: Source-backed answer + Clip / Map / 3D / Camera buttons
-    else Write Action (damage, alert, notify, confirm vehicle)
-        A-->>U: Preview card with Confirm / Cancel
-        U->>T: Explicit POST /api/amber/confirm (confirm=true)
-    end
-```
+On a slow laptop, play one or two cameras at a time.
+
+### If something does not work
+
+| Problem | Fix |
+|---|---|
+| Camera says "no signal" | Press **Play / replay** on the tile |
+| Phone camera does not open | Use the `https://…:8443` address, not `http://` |
+| Phone cannot reach the laptop | Same Wi-Fi, and allow Python through the firewall |
+| Steps say "code worker", not agent | `GEMINI_API_KEY` is missing from `.env`. Add it and restart |
+| Start again with fresh data | Restart the server (`AMBER_KEEP_DB=1` keeps the old data) |
 
 ---
 
-## Core Capabilities
+## For Kaya and developers
 
-- **Live Cameras & Stream Switcher:** Every tile on `/` supports **▶ Play / replay**, **❚❚ Pause**, **⤢ Enlarge**, and an inline **stream selector dropdown** (`Webcam 0–2`, any clip in `videos/`, or a custom `rtsp://` / file path). Clicking any camera preview flies the 3D view to that camera's zone.
-- **Real Detection, No Scripts:** Cameras read box QR codes, shelf and room markers, printed shelf names and number plates from the picture itself. A box's shelf comes from the marker (or printed name, e.g. `L2-B2`) nearest below its code, so the colour of the shelf or table does not matter. When the Receiver recording finishes, its count is saved and compared with the delivery.
-- **Live 3D:** Boxes glide across the 3D floor while a camera follows them and snap to their rack once they rest on a shelf (*Live Sync*). Paths are approximate (4-point floor calibration per camera); the final shelf is exact.
-- **3D Cameras Section:** The **📷 Cameras** button beside the floor buttons shows every camera on the building, where it looks, and a list with a small picture and its state. Click one to fly there and open its feed.
-- **Phone Checks:** *Where am I?* compares a scanned or uploaded box (QR, printed ID or name, nameplate) with a shelf marker or shelf name and shows the matching challan. **Shared Perception** turns a phone into a camera that the same pipeline reads.
-- **Voice & Move Requests:** Hold-to-talk instructions for a supervisor, and move requests sent to the target shelf's supervisor (a request only: it never changes the records).
-- **Plain-Language Deliveries Log:** Tracks every delivery and PO line in plain language (`Arrived`, `Missing`, `Wrong floor`, `Wrong shelf`, `Wrong gate`, `Not arrived`, `Stored`) with full journey timelines, event clip playback, and **Evidence Pack** ZIP/PDF exports.
-- **2D Map & 3D Site View:** Unified 2D floor/yard map (`config/site_map.yaml`) and interactive Three.js 3D building (`app/services/bim.py`) sharing the same routing graph, showing sharp pins (shelf-verified) vs. shaded circles (gate/hoist sightings) and **Light up shelf** triggers.
-- **26 Amber Tools (`app/amber/tools.py`), 21 of them over MCP:**
-  - *Operations (12):* `expected_arrivals`, `vehicle_status`, `confirm_vehicle_match` *(write)*, `find_material`, `where_does_this_go`, `locate`, `delivery_status`, `report_damage` *(write)*, `verify_equipment`, `list_open_alerts`, `post_supervisor_alert` *(write)*, `evidence_pack`
-  - *UI & Dispatch (6):* `open_camera`, `play_clip`, `camera_control`, `filter_view`, `show_on_map`, `notify_role` *(write)*
-  - *Site Search (5):* `search_everything`, `find_item`, `site_summary`, `explain_alert`, `item_history`
-  - *Voice & Moves (3):* `record_instruction`, `flag_instruction`, `request_move`
+**29 tools, 24 of them over MCP.** Any MCP app can connect to `http://localhost:8000/mcp/` (or run `python -m app.mcp_server` for stdio). Requests from outside the laptop need `AMBER_MCP_TOKEN`. Setup: [docs/connect_amber.md](docs/connect_amber.md).
 
----
+| Group | Tools |
+|---|---|
+| Deliveries and gates | `expected_arrivals` `vehicle_status` `confirm_vehicle_match` `delivery_status` `evidence_pack` `report_damage` |
+| Finding things | `find_material` `find_item` `search_everything` `item_history` `where_does_this_go` `locate` `show_on_map` |
+| Alerts and people | `list_open_alerts` `explain_alert` `site_summary` `post_supervisor_alert` `notify_role` `record_instruction` `flag_instruction` `request_move` |
+| Cameras and equipment | `open_camera` `play_clip` `camera_control` `filter_view` `verify_equipment` |
+| Parallel investigations | `investigate_lost_box` `floor_stock_check` `delivery_dispute` |
 
-## Demo Walkthrough
+Only in the app, not over MCP: `find_item`, `flag_instruction`, `request_move`, `camera_control`, `filter_view`.
 
-> **Note:** Every camera runs the real vision pipeline on its clip: QR codes, shelf and room markers and number plates are read from the picture, and confidence is worked out from how often and how clearly they were read. The footage is sample video; in `*_real.mp4` readable codes were added to the boxes and racks (the original clips are kept). No camera replays a script. On a slow computer, play one or two cameras at a time: if too many run together, plates can be misread.
+Every tool returns the same shape: `status`, `answer`, `data`, `confidence`, `sources`, and what a person should do next.
 
-| Camera / Page | Trigger | What It Demonstrates |
-|---|---|---|
-| **L3 plant room** (`05_install_room.mp4`) | Press Play | `CH-2` chiller tag detected in `L3-PR-01` → *wrong room, stop install* (critical) |
-| **Phone `/m` → Verify** | Upload `data/samples/nameplate_wrong.jpg` | Serial mismatch against OFCI register → *Hold receipt* |
-| **Receiver POV** (`01_gate_pov.mp4`) | Press Play, let it finish | Reads 5 of 6 boxes and saves the count → *short delivery*, `DM0402` missing |
-| **Phone `/m` → Receive** | Load `videos/01_gate_pov.mp4` | Counts 5 of 6 cartons → *short delivery*, `DM0402` missing + Evidence Pack ZIP |
-| **Gate 1 North** (`04_gate_vehicles.mp4`) | Press Play | Misread plate → *needs confirm*; `KY01AB1234` + pass → *arrived* (auto-resolves); `KY02CD5678` → *wrong gate*; `KY99ZZ0000` → *unexpected vehicle* (hash only) |
-| **Site entrance road** (`07_site_entrance.mp4`) | Press Play | Tracks plate `93H07560` and asks a person to confirm it is `DEL-2245` (plate only, no gate pass) |
-| **Hoist landing L3** (`02_hoist_l3_real.mp4`) | Press Play | `BV2401` → *wrong floor* (red box); `CH0201` → right floor, no alert |
-| **Hoist landing L1** (`08_tapo_hoist_live.mp4`) | Press Play | Follows `DR5131` between QR reads → *wrong floor* (belongs on the ground floor) |
-| **Floor 2 Store aisle** (`06_aisle_l2_rack_real.mp4`; `06_forklift_aisle_real.mp4` in the source list) | Press Play | `DM0401` is put on `L2-B3` → *wrong shelf*, belongs on `L2-B2` (red, blinks shelf lights). The forklift clip also shows four boxes stored correctly |
-| **3D site → 📷 Cameras** | Click a camera, press Play | Flies to the camera; boxes move in 3D as it reads them |
-| **Live camera on a CCTV tile** | In the tile's source list choose **Webcam 0**, or **Custom URL** with a phone camera app's address (*IP Webcam* for Android: `http://<phone-ip>:8080/video`), then move a labelled box between two shelf markers | The same detection on live video: wrong shelf in a few seconds, cleared when the box is moved |
-| **Shared Perception** (`/m#share`) | Take a photo of a box above a shelf marker in *Aisle* mode | The same detection on one photo, for places without a camera |
-
----
-
-## Confidence & Privacy Rules
-
-- **Computed Confidence:**
-  - *Plate only:* `ocr_mean × (1 − 0.25·distance) × min(1, frames/5) × margin_factor × size_factor`
-  - *Gate pass QR:* `(1 − 0.4^reads) × agree`, higher when the plate agrees, at most `0.99`
-  - *Boxes and equipment:* `reads × steady × clear × place` (`app/vision/confidence.py`): how many times the code was read, how steadily, how clearly, and how well the place is known
-  - *Thresholds:* `>= 0.90` auto-act · `0.60–0.90` human confirmation · `< 0.60` unmatched
-- **Privacy Safeguards:** Person classes are banned in all detectors; `save_crop` rejects crops larger than 60% of the frame; unmatched plates are stored as `SITE_SECRET` HMAC hashes and deleted after 24 hours; all driver, role, and device IDs are synthetic.
-
----
-
-## Testing & Useful Commands
-
-```powershell
-# Run full test suite (offline, no API key required)
-.\.venv\Scripts\python -m pytest -q
-
-# Run a camera's pipeline on any video file (see --help)
-.\.venv\Scripts\python scripts\run_on_video.py --help
-
-# Evaluate Amber AI offline or with a configured LLM provider
-.\.venv\Scripts\python scripts\eval_amber.py --provider offline
-
-# Verify MCP tool schemas over HTTP
-.\.venv\Scripts\python scripts\mcp_smoke.py --http http://localhost:8000/mcp/
-
-# Generate printable QR / ArUco labels (output/labels/)
-.\.venv\Scripts\python scripts\make_labels.py
-
-# Simulate an ESP32-C3 shelf light
-.\.venv\Scripts\python firmware\shelf-light\sim.py --device shelf-light-01 --key dev-key-01
-
-# Amber from the terminal (talks to the running server; macOS/Linux shortcut: ./amber)
-.\.venv\Scripts\python scripts\amber_cli.py                      # interactive: numbers pick offers, 'yes' confirms
-.\.venv\Scripts\python scripts\amber_cli.py ask "where is BV2401"
-.\.venv\Scripts\python scripts\amber_cli.py tools                # all 29 Amber tools as commands, with options
-.\.venv\Scripts\python scripts\amber_cli.py delivery-status DEL-2211
-.\.venv\Scripts\python scripts\amber_cli.py request-move BV2401 L2-B3   # shows the preview, asks "Send it? [y/N]"
-.\.venv\Scripts\python scripts\amber_cli.py investigate DM0401 --cameras 6
-.\.venv\Scripts\python scripts\amber_cli.py stock-check --level 2
-.\.venv\Scripts\python scripts\amber_cli.py dispute DEL-2211 --claimed 6
-# With GEMINI_API_KEY in .env, these three run Gemini agents (one per camera / floor / check + a coordinator) and the
-# terminal shows each agent live; without a key, the same checks run as code workers.
-```
-
----
-
-## Repository Structure
+**From the terminal** (macOS/Linux: `./amber …`, Windows: `.\amber …`)
 
 ```text
-├── app/
-│   ├── amber/          # 26 tools, context memory, LLM & offline rule providers
-│   ├── alerts/         # Zone routing, escalation, SSE stream
-│   ├── routers/        # FastAPI endpoints (core, network, maps, bim)
-│   ├── rules/          # Vehicle & carton state machines + confidence scoring
-│   ├── services/       # Deliveries, equipment, evidence packs, 2D/3D routing, Kaya mocks
-│   ├── vision/         # CameraWorker, ANPR, QR/ArUco, detector, confidence, live 3D positions
-│   ├── main.py         # FastAPI app entry point
-│   └── mcp_server.py   # FastMCP server (stdio + streamable HTTP)
-├── config/             # cameras.yaml, settings.yaml, site_map.yaml, zones.yaml
-├── data/               # seed.json, kaya_mock/, challans, sample images
-├── firmware/           # ESP32-C3 PlatformIO firmware & Python simulator
-├── scripts/            # setup, eval_amber, run_on_video, make_labels, mcp_smoke, make_cert
-├── tests/              # Unit, integration, and Amber eval test suite
-├── videos/             # Sample camera clips
-└── web/                # Dashboard (/), Supervisor (/s), Phone (/m) frontends
+amber                              chat
+amber ask "where is BV2401"
+amber investigate DM0401 --cameras 6
+amber stock-check --level 2
+amber dispute DEL-2211 --claimed 6
+amber tools                        all 29 tools
 ```
+
+**Tests and checks**
+
+```powershell
+.\.venv\Scripts\python -m pytest -q
+.\.venv\Scripts\python scripts\eval_amber.py --provider offline
+.\.venv\Scripts\python scripts\mcp_smoke.py --http http://localhost:8000/mcp/
+```
+
+| Check | Result |
+|---|---|
+| Automated tests | **409 of 409 pass** |
+| 40 site questions, built-in rules, no AI key | Right tool for **40 of 40** |
+| Store clip, frame by frame | QR read in 48 of 72 frames, **all 48 correct** |
+
+**Other tools:** `scripts\make_labels.py` prints QR and shelf labels. `firmware\shelf-light\sim.py --device shelf-light-01 --key dev-key-01` simulates a shelf light.
+
+| Job | What does it | Cost |
+|---|---|---|
+| QR codes and shelf markers | OpenCV, WeChat QR, ArUco | Free, on the laptop |
+| Boxes and number plates | YOLO-World, YOLOv9, RapidOCR | Free, on the laptop |
+| Nameplates | Gemini or Claude if a key is set, else RapidOCR | Optional |
+| Chat | Gemini or Claude if a key is set, else built-in rules | Optional |
+| Agents | Gemini 3.5 Flash-Lite, else plain code | $0.00237 for the run above |
+
+```text
+app/vision/     camera pipeline: QR, markers, shelf names, plates, confidence
+app/rules/      what counts as wrong gate, floor, shelf, room
+app/alerts/     who is told, escalation, live push
+app/amber/      the 29 tools, chat and parallel agents (packs/)
+app/services/   deliveries, challans, 3D building, maps, evidence packs
+web/            dashboard, supervisor and phone pages
+config/ data/   cameras, site map, sample records and challans
+videos/         sample clips
+tests/          automated tests
+```
+
+Working on the code, or using an AI coding agent on it? Read [AGENTS.md](AGENTS.md) first.
+
+## What is sample, and what is next
+
+- **The site is a sample.** Orders, deliveries and challans are made-up records in Kaya's format. Connecting Kaya's live API is the next step.
+- **The clips are samples.** The gate, receiver and plant room clips are animations. In the `*_real.mp4` clips we added clear QR codes and shelf labels to the footage. Amber still has to read them from the picture.
+- **Boxes need a readable code.** A box with no label is flagged as unidentified, not guessed.
+- **Not yet:** logins for the web pages, and accuracy measured on a real working site.
